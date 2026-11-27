@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: #222222;
+    overflow-x: hidden;
+  }
+}
+
+.paper-grain-section {
+  position: relative;
+  background-color: #ffffff;
+}
+
+.paper-grain-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-size: 100% auto;
+  background-position: top center;
+  background-repeat: repeat-y;
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-drone-float {
+  animation: subtleFloat 4.5s ease-in-out infinite;
+}
