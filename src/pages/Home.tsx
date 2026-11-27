@@ -269,8 +269,8 @@ export default function Home() {
                   src={slide.src}
                   alt={slide.title}
                   className={`col-start-1 row-start-1 w-full h-auto object-contain transition-opacity duration-700 ${idx === activeSlide
-                      ? 'opacity-100 pointer-events-auto'
-                      : 'opacity-0 pointer-events-none'
+                    ? 'opacity-100 pointer-events-auto'
+                    : 'opacity-0 pointer-events-none'
                     }`}
                 />
               ))}
@@ -310,8 +310,8 @@ export default function Home() {
                   onClick={() => setActiveSlide(idx)}
                   aria-label={`Show ${slide.title}`}
                   className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlide
-                      ? 'w-6 bg-[#F37021]'
-                      : 'w-2 bg-white/60 hover:bg-white'
+                    ? 'w-6 bg-[#F37021]'
+                    : 'w-2 bg-white/60 hover:bg-white'
                     }`}
                 />
               ))}
@@ -512,4 +512,4 @@ export default function Home() {
       </div>
     </div>
   );
-}
+} 
