@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Power,
   Phone,
@@ -9,45 +8,20 @@ import {
   ChevronLeft,
   ChevronRight,
   CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
+import Reveal from '../components/Reveal';
+import ServicesGlassShowcase from '../components/ServicesGlassShowcase';
 
-import heroBanner from '../assets/hero-banner.png';
-import heroDrone from '../assets/hero-drone.png';
-import aboutSculpture from '../assets/about-sculpture.png';
-import darkWaveBg from '../assets/dark-wave-bg.jpg';
+import heroBanner from '../assets/hero-banner.webp';
+import heroDrone from '../assets/hero-drone.webp';
+import aboutSculpture from '../assets/about-sculpture.webp';
+import darkWaveBg from '../assets/dark-wave-bg.webp';
 
-import svcAiImg from '../assets/svc-ai.png';
-import svcDigitalImg from '../assets/svc-digital.png';
-import svcGamingImg from '../assets/svc-gaming.png';
-import iconAi from '../assets/icon-ai.png';
-import iconDigital from '../assets/icon-digital.png';
-import iconGaming from '../assets/icon-gaming.png';
-
-import work01 from '../assets/workfolio/work-01.jpg';
-import work02 from '../assets/workfolio/work-02.jpg';
-import work03 from '../assets/workfolio/work-03.jpg';
-import work04 from '../assets/workfolio/work-04.jpg';
-
-const SERVICES_CARDS = [
-  {
-    title: 'Ai Generator',
-    image: svcAiImg,
-    icon: iconAi,
-    alt: 'AI Generator visual',
-  },
-  {
-    title: 'Digital Assistants',
-    image: svcDigitalImg,
-    icon: iconDigital,
-    alt: 'Digital Assistants visual',
-  },
-  {
-    title: 'Gaming Solutions',
-    image: svcGamingImg,
-    icon: iconGaming,
-    alt: 'Gaming Solutions visual',
-  },
-];
+import work01 from '../assets/workfolio/work-01.webp';
+import work02 from '../assets/workfolio/work-02.webp';
+import work03 from '../assets/workfolio/work-03.webp';
+import work04 from '../assets/workfolio/work-04.webp';
 
 const WORKFOLIO_SLIDES = [
   { src: work01, title: 'Pet Shop — Wash & Groom Branding' },
@@ -57,10 +31,10 @@ const WORKFOLIO_SLIDES = [
 ];
 
 const SECTION_TITLE =
-  'text-[32px] sm:text-[42px] lg:text-[52px] tracking-[-0.015em] leading-none text-white';
+  'text-[32px] sm:text-[42px] lg:text-[3.5rem] tracking-[-0.015em] leading-none text-white';
 
 const FIELD =
-  'w-full border border-[#8E8E8E]/80 bg-white px-4 text-[14px] lg:text-[15px] text-[#222222] placeholder:text-[#9A9A9A] focus:border-[#F37021] focus:outline-none transition-colors';
+  'w-full border border-[#8E8E8E]/80 bg-white px-4 lg:px-[1rem] text-[14px] lg:text-[0.95rem] text-[#222222] placeholder:text-[#9A9A9A] focus:border-[#F37021] focus:outline-none transition-colors';
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -71,8 +45,13 @@ export default function Home() {
     email: '',
     subject: '',
     message: '',
+    website: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
 
   useEffect(() => {
     if (isPaused) return;
@@ -82,10 +61,59 @@ export default function Home() {
     return () => clearInterval(timer);
   }, [isPaused]);
 
-  const handleQuoteSubmit = (e: React.FormEvent) => {
+  const handleQuoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch('/contact.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !result?.success) {
+        setSubmitStatus({
+          type: 'error',
+          text:
+            result?.error ||
+            'Unable to send your message right now. Please email info@theadcompany.ae directly.',
+        });
+        return;
+      }
+
+      setSubmitStatus({
+        type: 'success',
+        text:
+          result.message ||
+          'Thank you! Your inquiry has been sent to our Dubai team.',
+      });
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        website: '',
+      });
+    } catch {
+      setSubmitStatus({
+        type: 'error',
+        text: 'Network error while sending your message. Please email info@theadcompany.ae directly.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToSection = (id: string) => {
@@ -99,51 +127,55 @@ export default function Home() {
     <div className="w-full overflow-x-hidden">
       {/* ================= HERO BANNER ================= */}
       <section className="relative z-10 bg-[#D9DBDB] overflow-hidden">
-        <div className="relative w-full min-h-[500px] sm:min-h-[580px] lg:min-h-0 lg:aspect-[1440/710] flex items-center">
+        <div className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-0 lg:aspect-[1920/1079] flex items-center">
           <img
             src={heroBanner}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-right-top select-none pointer-events-none"
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[82%_top] sm:object-right-top opacity-45 sm:opacity-75 lg:opacity-100 select-none pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#E6E8E8]/85 via-[#E6E8E8]/40 to-transparent lg:hidden pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#EAECEC]/95 via-[#E5E7E7]/75 to-transparent lg:hidden pointer-events-none" />
 
-          {/* Floating Drone */}
+          {/* Floating Drone with pronounced up-to-down hover */}
           <img
             src={heroDrone}
             alt="Creative Drone"
-            className="animate-drone-float pointer-events-none select-none hidden sm:block absolute top-[4%] lg:top-[5.5%] left-[33%] md:left-[33.5%] w-[180px] md:w-[240px] lg:w-[24.5%] z-10 drop-shadow-[0_18px_28px_rgba(0,0,0,0.22)]"
+            loading="eager"
+            fetchPriority="high"
+            className="animate-drone-float pointer-events-none select-none block absolute top-[5%] right-[4%] sm:right-auto sm:top-[6%] lg:top-[6.5%] sm:left-[44%] md:left-[40%] lg:left-[33%] w-[112px] sm:w-[160px] md:w-[215px] lg:w-[22.5rem] z-10 drop-shadow-[0_18px_28px_rgba(0,0,0,0.22)]"
           />
 
           {/* Hero Copy & CTA */}
-          <div className="relative z-20 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-[128px] py-16 md:py-20 lg:pt-[145px] lg:pb-[64px]">
-            <div className="max-w-[540px] lg:max-w-[640px]">
-              <h1 className="font-display font-extrabold text-[#000000] text-[46px] sm:text-[62px] md:text-[74px] lg:text-[88px] xl:text-[96px] leading-[0.98] tracking-[-0.03em]">
+          <div className="relative z-20 mx-auto w-full lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 pt-14 pb-16 sm:py-20 lg:py-0">
+            <div className="animate-hero-fade max-w-[540px] lg:max-w-[42rem]">
+              <h1 className="font-display font-extrabold text-[#000000] text-[44px] sm:text-[62px] md:text-[72px] lg:text-[6.25rem] leading-[0.98] tracking-[-0.03em]">
                 Curiosity
                 <br />
                 Ignited,
               </h1>
 
-              <p className="mt-5 sm:mt-6 lg:mt-7 text-[11px] sm:text-[12.5px] lg:text-[13.5px] font-normal tracking-[0.48em] lg:tracking-[0.68em] text-[#2A2A2A] uppercase">
+              <p className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12.5px] lg:text-[0.95rem] font-normal tracking-[0.26em] sm:tracking-[0.45em] lg:tracking-[0.64em] text-[#2A2A2A] uppercase">
                 ADVERTISING COMPANY
               </p>
 
-              <div className="mt-8 sm:mt-10 lg:mt-[68px] flex flex-wrap items-center gap-4 sm:gap-6 lg:gap-9">
+              <div className="mt-8 sm:mt-10 lg:mt-[3.8rem] flex flex-wrap items-center gap-3.5 sm:gap-6 lg:gap-[2.15rem]">
                 <button
                   type="button"
                   onClick={() => scrollToSection('services')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F58020] hover:bg-[#F37021] px-5 py-2 text-[11px] font-semibold tracking-wider text-white uppercase shadow-[0_8px_20px_rgba(245,128,32,0.5)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none"
+                  className="inline-flex items-center gap-2 lg:gap-[0.55rem] rounded-full bg-[#F58020] hover:bg-[#F37021] px-5 lg:px-[1.45rem] py-2 lg:py-[0.58rem] text-[11px] lg:text-[0.78rem] font-semibold tracking-wider text-white uppercase shadow-[0_8px_20px_rgba(245,128,32,0.5)] lg:shadow-[0_0.5rem_1.35rem_rgba(245,128,32,0.52)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none"
                 >
-                  <Power className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <Power className="h-3.5 w-3.5 lg:h-[0.95rem] lg:w-[0.95rem] stroke-[2.5]" />
                   <span>GET STARTED</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => scrollToSection('request-quote')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F58020] hover:bg-[#F37021] px-5 py-2 text-[11px] font-semibold tracking-wider text-white uppercase shadow-[0_8px_20px_rgba(245,128,32,0.5)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none"
+                  className="inline-flex items-center gap-2 lg:gap-[0.55rem] rounded-full bg-[#F58020] hover:bg-[#F37021] px-5 lg:px-[1.45rem] py-2 lg:py-[0.58rem] text-[11px] lg:text-[0.78rem] font-semibold tracking-wider text-white uppercase shadow-[0_8px_20px_rgba(245,128,32,0.5)] lg:shadow-[0_0.5rem_1.35rem_rgba(245,128,32,0.52)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none"
                 >
-                  <Phone className="h-3.5 w-3.5 fill-white" />
+                  <Phone className="h-3.5 w-3.5 lg:h-[0.9rem] lg:w-[0.9rem] fill-white" />
                   <span>CONTACT US</span>
                 </button>
               </div>
@@ -154,362 +186,394 @@ export default function Home() {
 
       {/* ================= DARK ATMOSPHERIC SECTIONS ================= */}
       <div
-        className="relative z-20 bg-[#1E1E1E] text-white"
+        className="relative z-20 bg-[#1E1E1E] text-white bg-cover lg:bg-[length:100%_auto] bg-top bg-no-repeat"
         style={{
           backgroundImage: `url(${darkWaveBg})`,
-          backgroundSize: '100% auto',
-          backgroundPosition: 'top center',
-          backgroundRepeat: 'no-repeat',
         }}
       >
         {/* ================= ABOUT / HANDPICKED SECTION ================= */}
         <section
           id="about"
-          className="relative z-30 mx-auto max-w-[1440px] px-6 sm:px-10 lg:pl-[48px] xl:pl-[72px] lg:pr-[72px] pt-0 pb-16 sm:pb-20 lg:pb-10"
+          className="relative z-30 w-full px-6 sm:px-10 lg:pl-0 lg:pr-[6rem] pt-10 sm:pt-12 lg:pt-0 pb-14 sm:pb-20 lg:pb-[2.5rem]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[580px_minmax(0,1fr)] xl:grid-cols-[630px_minmax(0,1fr)] items-center gap-8 lg:gap-[48px] xl:gap-[64px]">
-            {/* Left: Paper Sculpture — larger scale & overlaps hero bottom edge */}
-            <div className="relative z-30 -mt-12 sm:-mt-16 lg:-mt-[88px] xl:-mt-[105px] flex justify-center lg:justify-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[44rem_minmax(0,1fr)] items-center gap-8 lg:gap-[3rem]">
+            {/* Left: Paper Sculpture — full left-half proportion & hero overlap on desktop */}
+            <Reveal
+              delay={50}
+              className="relative z-30 mt-0 lg:-mt-[7.25rem] lg:-ml-[1rem] flex justify-center lg:justify-start"
+            >
               <img
                 src={aboutSculpture}
                 alt="Handpicked Heart-Powered Sculpture"
-                className="w-[90%] sm:w-[74%] lg:w-[580px] xl:w-[630px] max-w-none h-auto object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)]"
+                loading="lazy"
+                decoding="async"
+                className="w-[78%] sm:w-[60%] md:w-[50%] lg:w-[44rem] max-w-full h-auto object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)]"
               />
-            </div>
+            </Reveal>
 
             {/* Right: Copy */}
-            <div className="pt-2 lg:pt-6">
-              <p className="text-[16px] sm:text-[18px] lg:text-[20px] font-medium text-white mb-2.5 lg:mb-3">
+            <Reveal delay={160} className="pt-2 lg:pt-[3.5rem]">
+              <p className="text-[16px] sm:text-[18px] lg:text-[1.42rem] font-semibold text-white mb-2.5 lg:mb-[0.85rem]">
                 Crafted to Stand Out.
               </p>
 
-              <h2 className="font-display font-extrabold text-[38px] sm:text-[48px] lg:text-[54px] xl:text-[58px] leading-[1.08] tracking-[-0.02em] text-white mb-8 sm:mb-10 lg:mb-11">
+              <h2 className="font-display font-extrabold text-[36px] sm:text-[46px] lg:text-[4.15rem] leading-[1.06] tracking-[-0.02em] text-white mb-7 sm:mb-9 lg:mb-[2.75rem]">
                 Handpicked.
                 <br />
                 <span className="text-[#F6801F]">Heart</span>-Powered.
               </h2>
 
-              <h3 className="text-[16px] sm:text-[18px] lg:text-[19px] font-semibold text-white mb-3">
+              <h3 className="text-[16px] sm:text-[18px] lg:text-[1.35rem] font-semibold text-white mb-3 lg:mb-[0.85rem]">
                 About Us
               </h3>
 
-              <p className="text-[14px] sm:text-[15px] lg:text-[14.5px] font-light leading-[1.6] text-white/85 max-w-[510px]">
+              <p className="text-[14px] sm:text-[15px] lg:text-[1.02rem] font-light leading-[1.65] text-white/90 max-w-[510px] lg:max-w-[36rem]">
                 We are a young and vibrant creative marketing agency based in
                 Dubai. Driven by passion and powered by innovation, we bring
                 bold ideas to life through cutting-edge content creation,
                 AI-generated visuals, immersive gaming experiences, sleek web
                 design, and high-impact video production.
               </p>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* ================= OUR SERVICES SECTION ================= */}
         <section
           id="services"
-          className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10 py-12 sm:py-16 lg:pt-[72px] lg:pb-[88px] scroll-mt-28"
+          className="relative z-10 mx-auto max-w-[1160px] lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 py-12 sm:py-16 lg:pt-[4.5rem] lg:pb-[5.5rem] scroll-mt-28"
         >
-          <h2 className={`${SECTION_TITLE} mb-10 sm:mb-12 lg:mb-14`}>
-            <span className="font-light">OUR </span>
-            <span className="font-display font-extrabold">SERVICES</span>
-          </h2>
+          <Reveal>
+            <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
+              <span className="font-light">OUR </span>
+              <span className="font-display font-extrabold">SERVICES</span>
+            </h2>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 items-end gap-12 md:gap-8 lg:gap-10">
-            {SERVICES_CARDS.map((card) => (
-              <Link
-                key={card.title}
-                to="/services"
-                className="group flex flex-col items-start focus:outline-none"
-              >
-                <div className="relative w-full h-[240px] sm:h-[260px] lg:h-[285px] flex items-end justify-center">
-                  <div className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.07)_0%,rgba(255,255,255,0)_72%)] transition-opacity duration-300 group-hover:opacity-100" />
-                  <img
-                    src={card.image}
-                    alt={card.alt}
-                    className="relative z-10 max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:-translate-y-1.5"
-                  />
-                </div>
-
-                <div className="mt-5 lg:mt-6 flex items-center gap-3.5 w-full pl-1">
-                  <img
-                    src={card.icon}
-                    alt=""
-                    aria-hidden="true"
-                    className="h-9 w-9 lg:h-10 lg:w-10 shrink-0 rounded-full object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <span className="text-[13.5px] lg:text-[14px] font-semibold tracking-tight text-white/95 group-hover:text-[#F37021] transition-colors">
-                    {card.title}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Reveal delay={100}>
+            <ServicesGlassShowcase
+              onQuoteClick={() => scrollToSection('request-quote')}
+            />
+          </Reveal>
         </section>
 
         {/* ================= WORKFOLIO SECTION ================= */}
         <section
           id="workfolio"
-          className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10 py-14 sm:py-20 lg:py-[84px] scroll-mt-28"
+          className="relative z-10 mx-auto max-w-[1160px] lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 py-14 sm:py-20 lg:py-[5rem] scroll-mt-28"
         >
-          <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-12`}>
-            <span className="font-display font-extrabold">WORK</span>
-            <span className="font-light">FOLIO</span>
-          </h2>
+          <Reveal>
+            <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
+              <span className="font-display font-extrabold">WORK</span>
+              <span className="font-light">FOLIO</span>
+            </h2>
+          </Reveal>
 
-          <div
-            className="group relative w-full overflow-hidden rounded-[18px] shadow-[0_24px_60px_rgba(0,0,0,0.5)] bg-[#141414]"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            {/* Full uncropped image container */}
-            <div className="relative w-full grid">
-              {WORKFOLIO_SLIDES.map((slide, idx) => (
-                <img
-                  key={slide.title}
-                  src={slide.src}
-                  alt={slide.title}
-                  className={`col-start-1 row-start-1 w-full h-auto object-contain transition-opacity duration-700 ${idx === activeSlide
-                    ? 'opacity-100 pointer-events-auto'
-                    : 'opacity-0 pointer-events-none'
-                    }`}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() =>
-                setActiveSlide(
-                  (prev) =>
-                    (prev - 1 + WORKFOLIO_SLIDES.length) %
-                    WORKFOLIO_SLIDES.length
-                )
-              }
-              aria-label="Previous workfolio slide"
-              className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white opacity-0 group-hover:opacity-100 hover:bg-[#F37021] transition-all duration-200 focus:opacity-100 focus:outline-none"
+          <Reveal delay={100}>
+            <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
             >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
+              <div className="group relative w-full overflow-hidden rounded-[14px] sm:rounded-[18px] lg:rounded-[1.25rem] shadow-[0_24px_60px_rgba(0,0,0,0.5)] bg-[#141414]">
+                {/* Full uncropped image container */}
+                <div className="relative w-full grid">
+                  {WORKFOLIO_SLIDES.map((slide, idx) => (
+                    <img
+                      key={slide.title}
+                      src={slide.src}
+                      alt={slide.title}
+                      loading="lazy"
+                      decoding="async"
+                      className={`col-start-1 row-start-1 w-full h-auto object-contain transition-opacity duration-700 ${
+                        idx === activeSlide
+                          ? 'opacity-100 pointer-events-auto'
+                          : 'opacity-0 pointer-events-none'
+                      }`}
+                    />
+                  ))}
+                </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                setActiveSlide((prev) => (prev + 1) % WORKFOLIO_SLIDES.length)
-              }
-              aria-label="Next workfolio slide"
-              className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white opacity-0 group-hover:opacity-100 hover:bg-[#F37021] transition-all duration-200 focus:opacity-100 focus:outline-none"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-
-            <div className="absolute bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1.5 backdrop-blur-sm">
-              {WORKFOLIO_SLIDES.map((slide, idx) => (
                 <button
-                  key={slide.title}
                   type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  aria-label={`Show ${slide.title}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlide
-                    ? 'w-6 bg-[#F37021]'
-                    : 'w-2 bg-white/60 hover:bg-white'
+                  onClick={() =>
+                    setActiveSlide(
+                      (prev) =>
+                        (prev - 1 + WORKFOLIO_SLIDES.length) %
+                        WORKFOLIO_SLIDES.length
+                    )
+                  }
+                  aria-label="Previous workfolio slide"
+                  className="absolute left-2 sm:left-5 lg:left-[1.25rem] top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 sm:h-10 sm:w-10 lg:h-[2.6rem] lg:w-[2.6rem] items-center justify-center rounded-full bg-black/45 text-white opacity-75 md:opacity-0 md:group-hover:opacity-100 hover:bg-[#F37021] transition-all duration-200 focus:opacity-100 focus:outline-none"
+                >
+                  <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5 lg:h-[1.25rem] lg:w-[1.25rem]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveSlide(
+                      (prev) => (prev + 1) % WORKFOLIO_SLIDES.length
+                    )
+                  }
+                  aria-label="Next workfolio slide"
+                  className="absolute right-2 sm:right-5 lg:right-[1.25rem] top-1/2 -translate-y-1/2 z-10 flex h-7 w-7 sm:h-10 sm:w-10 lg:h-[2.6rem] lg:w-[2.6rem] items-center justify-center rounded-full bg-black/45 text-white opacity-75 md:opacity-0 md:group-hover:opacity-100 hover:bg-[#F37021] transition-all duration-200 focus:opacity-100 focus:outline-none"
+                >
+                  <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 lg:h-[1.25rem] lg:w-[1.25rem]" />
+                </button>
+
+                {/* Desktop/tablet overlay dots */}
+                <div className="hidden sm:flex absolute bottom-4 lg:bottom-[1rem] left-1/2 -translate-x-1/2 z-10 items-center gap-2 lg:gap-[0.5rem] rounded-full bg-black/45 px-3 lg:px-[0.75rem] py-1.5 lg:py-[0.4rem] backdrop-blur-sm">
+                  {WORKFOLIO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.title}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Show ${slide.title}`}
+                      className={`h-2 lg:h-[0.5rem] rounded-full transition-all duration-300 ${
+                        idx === activeSlide
+                          ? 'w-6 lg:w-[1.5rem] bg-[#F37021]'
+                          : 'w-2 lg:w-[0.5rem] bg-white/60 hover:bg-white'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Mobile dots cleanly below artwork so image is unobstructed */}
+              <div className="mt-4 flex sm:hidden items-center justify-center gap-2">
+                {WORKFOLIO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.title}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Show ${slide.title}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === activeSlide
+                        ? 'w-6 bg-[#F37021]'
+                        : 'w-2 bg-white/40 hover:bg-white/70'
                     }`}
-                />
-              ))}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ================= REQUEST A QUOTE SECTION ================= */}
         <section
           id="request-quote"
-          className="relative z-10 mx-auto max-w-[1160px] px-6 sm:px-10 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-[64px] lg:pb-[110px] scroll-mt-28"
+          className="relative z-10 mx-auto max-w-[1160px] lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-[4rem] lg:pb-[7rem] scroll-mt-28"
         >
-          <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-12`}>
-            <span className="font-light">REQUEST A </span>
-            <span className="font-display font-extrabold">QUOTE</span>
-          </h2>
+          <Reveal>
+            <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
+              <span className="font-light">REQUEST A </span>
+              <span className="font-display font-extrabold">QUOTE</span>
+            </h2>
+          </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[62%_38%] overflow-hidden rounded-[18px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-            {/* Left White Form Panel */}
-            <div className="bg-white p-7 sm:p-10 lg:pt-[62px] lg:px-[56px] lg:pb-[34px]">
-              <form onSubmit={handleQuoteSubmit} className="flex flex-col">
+          <Reveal delay={100}>
+            <div className="grid grid-cols-1 md:grid-cols-[58%_42%] lg:grid-cols-[62%_38%] overflow-hidden rounded-[18px] lg:rounded-[1.25rem] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              {/* Left White Form Panel */}
+              <div className="bg-white p-6 sm:p-9 md:p-8 lg:pt-[3.85rem] lg:px-[3.5rem] lg:pb-[2.25rem]">
+                <form onSubmit={handleQuoteSubmit} className="flex flex-col">
+                  {/* Honeypot field to silently block automated spam bots */}
+                  <input
+                    type="text"
+                    name="website"
+                    value={formData.website}
+                    onChange={(e) =>
+                      setFormData({ ...formData, website: e.target.value })
+                    }
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
+                  <div>
+                    <label htmlFor="quote-name" className="sr-only">
+                      Your Name
+                    </label>
+                    <input
+                      id="quote-name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, name: e.target.value })
+                      }
+                      placeholder="Your Name"
+                      className={`${FIELD} h-12 lg:h-[3.4rem]`}
+                    />
+                  </div>
+
+                  <div className="mt-4 lg:mt-[1.3rem]">
+                    <label htmlFor="quote-email" className="sr-only">
+                      Email Address
+                    </label>
+                    <input
+                      id="quote-email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      placeholder="Email Address"
+                      className={`${FIELD} h-12 lg:h-[3.4rem]`}
+                    />
+                  </div>
+
+                  <div className="mt-4 lg:mt-[1.3rem]">
+                    <label htmlFor="quote-subject" className="sr-only">
+                      Subject
+                    </label>
+                    <input
+                      id="quote-subject"
+                      type="text"
+                      value={formData.subject}
+                      onChange={(e) =>
+                        setFormData({ ...formData, subject: e.target.value })
+                      }
+                      placeholder="Subject / Service"
+                      className={`${FIELD} h-10 lg:h-[2.45rem]`}
+                    />
+                  </div>
+
+                  <div className="mt-4 lg:mt-[1.1rem]">
+                    <label htmlFor="quote-message" className="sr-only">
+                      Project Details
+                    </label>
+                    <textarea
+                      id="quote-message"
+                      required
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData({ ...formData, message: e.target.value })
+                      }
+                      placeholder="Tell us about your project..."
+                      className={`${FIELD} h-36 lg:h-[10.5rem] resize-none py-3.5 lg:py-[0.9rem]`}
+                    />
+                  </div>
+
+                  <div className="mt-4 lg:mt-[1.3rem] flex flex-wrap items-center gap-4 lg:gap-[1rem]">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="h-[30px] lg:h-[2rem] rounded-[4px] lg:rounded-[0.25rem] bg-[#BDBDBD] hover:bg-[#F37021] disabled:opacity-60 disabled:cursor-not-allowed px-4 lg:px-[1.2rem] text-[12px] lg:text-[0.82rem] font-normal text-white transition-colors duration-200 focus:outline-none"
+                    >
+                      {isSubmitting ? 'Sending...' : 'Send'}
+                    </button>
+
+                    {submitStatus?.type === 'success' && (
+                      <span className="inline-flex items-center gap-1.5 text-[13px] lg:text-[0.88rem] font-medium text-[#2E7D32]">
+                        <CheckCircle2 className="h-4 w-4 lg:h-[1rem] lg:w-[1rem] shrink-0" />
+                        {submitStatus.text}
+                      </span>
+                    )}
+
+                    {submitStatus?.type === 'error' && (
+                      <span className="inline-flex items-center gap-1.5 text-[13px] lg:text-[0.88rem] font-medium text-[#C62828]">
+                        <AlertCircle className="h-4 w-4 lg:h-[1rem] lg:w-[1rem] shrink-0" />
+                        {submitStatus.text}
+                      </span>
+                    )}
+                  </div>
+                </form>
+              </div>
+
+              {/* Right Orange Contact Info Panel */}
+              <div className="bg-[#F37021] text-white p-6 sm:p-9 md:p-8 lg:px-[2.85rem] lg:py-[3.25rem] flex flex-col justify-between rounded-b-[18px] md:rounded-b-none md:rounded-r-[18px] lg:rounded-r-[1.25rem]">
                 <div>
-                  <label htmlFor="quote-name" className="sr-only">
-                    Your Name
-                  </label>
-                  <input
-                    id="quote-name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    placeholder="Your Name"
-                    className={`${FIELD} h-12 lg:h-[54px]`}
-                  />
+                  <h3 className="text-[20px] sm:text-[22px] lg:text-[1.6rem] font-semibold tracking-tight mb-7 lg:mb-[2.5rem]">
+                    Contact Info
+                  </h3>
+
+                  <ul className="space-y-5 sm:space-y-6 lg:space-y-[1.85rem] text-[14px] sm:text-[15px] lg:text-[1.02rem] font-medium">
+                    <li className="flex items-start gap-3.5 lg:gap-[0.95rem]">
+                      <Globe className="h-5 w-5 lg:h-[1.3rem] lg:w-[1.3rem] shrink-0 mt-0.5 text-white" />
+                      <span className="leading-snug">
+                        Theadcompany, Dubai South, UAE
+                      </span>
+                    </li>
+
+                    <li>
+                      <a
+                        href="mailto:info@theadcompany.ae"
+                        className="flex items-center gap-3.5 lg:gap-[0.95rem] hover:opacity-85 transition-opacity break-all"
+                      >
+                        <Mail className="h-5 w-5 lg:h-[1.3rem] lg:w-[1.3rem] shrink-0 text-white" />
+                        <span>info@theadcompany.ae</span>
+                      </a>
+                    </li>
+
+                    <li>
+                      <a
+                        href="tel:+971545338060"
+                        className="flex items-center gap-3.5 lg:gap-[0.95rem] hover:opacity-85 transition-opacity"
+                      >
+                        <Phone className="h-5 w-5 lg:h-[1.3rem] lg:w-[1.3rem] shrink-0 fill-white text-white" />
+                        <span>+971 54 533 8060</span>
+                      </a>
+                    </li>
+
+                    <li>
+                      <a
+                        href="https://wa.me/971545332771"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex items-center gap-3.5 lg:gap-[0.95rem] hover:opacity-85 transition-opacity"
+                      >
+                        <MessageCircle className="h-5 w-5 lg:h-[1.3rem] lg:w-[1.3rem] shrink-0 text-white" />
+                        <span>+971 54 533 2771</span>
+                      </a>
+                    </li>
+                  </ul>
                 </div>
 
-                <div className="mt-4 lg:mt-5">
-                  <label htmlFor="quote-email" className="sr-only">
-                    Email Address
-                  </label>
-                  <input
-                    id="quote-email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    placeholder="Email Address"
-                    className={`${FIELD} h-12 lg:h-[54px]`}
-                  />
-                </div>
-
-                <div className="mt-4 lg:mt-5">
-                  <label htmlFor="quote-subject" className="sr-only">
-                    Subject
-                  </label>
-                  <input
-                    id="quote-subject"
-                    type="text"
-                    value={formData.subject}
-                    onChange={(e) =>
-                      setFormData({ ...formData, subject: e.target.value })
-                    }
-                    placeholder="Subject / Service"
-                    className={`${FIELD} h-10 lg:h-[38px]`}
-                  />
-                </div>
-
-                <div className="mt-4">
-                  <label htmlFor="quote-message" className="sr-only">
-                    Project Details
-                  </label>
-                  <textarea
-                    id="quote-message"
-                    required
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    placeholder="Tell us about your project..."
-                    className={`${FIELD} h-36 lg:h-[168px] resize-none py-3.5`}
-                  />
-                </div>
-
-                <div className="mt-4 lg:mt-5 flex flex-wrap items-center gap-4">
-                  <button
-                    type="submit"
-                    className="h-[28px] rounded-[4px] bg-[#BDBDBD] hover:bg-[#F37021] px-4 text-[12px] font-normal text-white transition-colors duration-200 focus:outline-none"
-                  >
-                    Send
-                  </button>
-
-                  {submitted && (
-                    <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#2E7D32]">
-                      <CheckCircle2 className="h-4 w-4" />
-                      Thank you! Our Dubai team will get back to you shortly.
-                    </span>
-                  )}
-                </div>
-              </form>
-            </div>
-
-            {/* Right Orange Contact Info Panel */}
-            <div className="bg-[#F37021] text-white p-7 sm:p-10 lg:px-[44px] lg:py-[52px] flex flex-col justify-between rounded-b-[18px] lg:rounded-b-none lg:rounded-r-[18px]">
-              <div>
-                <h3 className="text-[20px] sm:text-[22px] lg:text-[24px] font-semibold tracking-tight mb-7 lg:mb-10">
-                  Contact Info
-                </h3>
-
-                <ul className="space-y-5 sm:space-y-6 lg:space-y-8 text-[14px] sm:text-[15px] lg:text-[15.5px] font-medium">
-                  <li className="flex items-start gap-3.5">
-                    <Globe className="h-5 w-5 shrink-0 mt-0.5 text-white" />
-                    <span className="leading-snug">
-                      Theadcompany, DIP
-                      <br />
-                      Dubai, UAE
-                    </span>
-                  </li>
-
-                  <li>
+                <div className="mt-10 pt-2">
+                  <p className="text-[13px] lg:text-[0.9rem] font-medium mb-2.5 lg:mb-[0.65rem]">
+                    Follow on:
+                  </p>
+                  <div className="flex items-center gap-3.5 lg:gap-[0.9rem]">
                     <a
-                      href="mailto:info@theadcompany.ae"
-                      className="flex items-center gap-3.5 hover:opacity-85 transition-opacity"
-                    >
-                      <Mail className="h-5 w-5 shrink-0 text-white" />
-                      <span>info@theadcompany.ae</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="tel:+971545338060"
-                      className="flex items-center gap-3.5 hover:opacity-85 transition-opacity"
-                    >
-                      <Phone className="h-5 w-5 shrink-0 fill-white text-white" />
-                      <span>+971 54 533 8060</span>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a
-                      href="https://wa.me/971545332771"
+                      href="https://www.instagram.com/theadcompany.ae/?hl=en"
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-3.5 hover:opacity-85 transition-opacity"
+                      aria-label="Instagram"
+                      className="hover:opacity-80 transition-opacity"
                     >
-                      <MessageCircle className="h-5 w-5 shrink-0 text-white" />
-                      <span>+971 54 533 2771</span>
+                      <svg
+                        className="h-5 w-5 lg:h-[1.4rem] lg:w-[1.4rem]"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.1"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                      </svg>
                     </a>
-                  </li>
-                </ul>
-              </div>
 
-              <div className="mt-10 pt-2">
-                <p className="text-[13px] lg:text-[14px] font-medium mb-2.5">
-                  Follow on:
-                </p>
-                <div className="flex items-center gap-3.5">
-                  <a
-                    href="https://www.instagram.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Instagram"
-                    className="hover:opacity-80 transition-opacity"
-                  >
-                    <svg
-                      className="h-5 w-5 lg:h-[22px] lg:w-[22px]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.1"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                    <a
+                      href="https://www.behance.net/Bintorobin"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Behance"
+                      className="text-[20px] lg:text-[1.4rem] font-extrabold tracking-tight leading-none hover:opacity-80 transition-opacity"
                     >
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                    </svg>
-                  </a>
-
-                  <a
-                    href="https://www.behance.net"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Behance"
-                    className="text-[20px] lg:text-[22px] font-extrabold tracking-tight leading-none hover:opacity-80 transition-opacity"
-                  >
-                    Bē
-                  </a>
+                      Bē
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </div>
     </div>
   );
-} 
+}

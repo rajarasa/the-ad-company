@@ -8,6 +8,12 @@
     font-family: 'DM Sans', sans-serif;
   }
 
+  @media (min-width: 1024px) {
+    html {
+      font-size: calc(100vw / 90);
+    }
+  }
+
   body {
     margin: 0;
     background-color: #ffffff;
@@ -31,16 +37,39 @@
   background-repeat: repeat-y;
 }
 
-@keyframes subtleFloat {
+@keyframes droneHover {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-1.75rem);
   }
 }
 
 .animate-drone-float {
-  animation: subtleFloat 4.5s ease-in-out infinite;
+  animation: droneHover 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.125rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-fade {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drone-float,
+  .animate-hero-fade {
+    animation: none;
+  }
 }
