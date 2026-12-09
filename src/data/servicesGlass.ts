@@ -19,11 +19,19 @@ import video6 from '../assets/services-zip/video-6.webp';
 import aiMonkey from '../assets/services-zip/ai-monkey.webp';
 
 import socialEpi from '../assets/services-zip/social-epi.webp';
+import socialEpPerformance from '../assets/services-zip/social-ep-performance.webp';
+import socialEpBeyond from '../assets/services-zip/social-ep-beyond.webp';
+import socialEpProtects from '../assets/services-zip/social-ep-protects.webp';
+import socialOpacDuo from '../assets/services-zip/social-opac-duo.webp';
+import socialOpacSpider from '../assets/services-zip/social-opac-spider.webp';
+import socialOpacMen from '../assets/services-zip/social-opac-men.webp';
+import socialOpacWoman from '../assets/services-zip/social-opac-woman.webp';
+import binCVideo from '../assets/services-zip/bin-c.mp4';
+import binCPoster from '../assets/services-zip/bin-c-poster.webp';
 import socialBint from '../assets/services-zip/social-bint.webp';
 import socialLoe from '../assets/services-zip/social-loe.webp';
-import socialEinhell from '../assets/services-zip/social-einhell.webp';
 
-export { desertBg, socialEinhell };
+export { desertBg, socialEpPerformance };
 
 export interface ServiceStep {
   num: string;
@@ -34,6 +42,8 @@ export interface ServiceStep {
 export interface ServiceWorkItem {
   src: string;
   alt: string;
+  type?: 'image' | 'video';
+  poster?: string;
 }
 
 export interface GlassServiceItem {
@@ -331,18 +341,57 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       },
     ],
     recentWork: [
-      { src: socialEpi, alt: 'Social Media Management project by THE AD COMPANY.' },
-      { src: socialBint, alt: 'Social Media Management project by THE AD COMPANY.' },
-      { src: socialLoe, alt: 'Social Media Management project by THE AD COMPANY.' },
+      {
+        src: socialEpi,
+        alt: 'EP Packaging — 6-panel social media campaign by THE AD COMPANY.',
+      },
+      {
+        src: socialEpBeyond,
+        alt: 'EP Packaging — Beyond The Package by THE AD COMPANY.',
+      },
+      {
+        src: binCVideo,
+        type: 'video',
+        poster: binCPoster,
+        alt: 'OPAC Eyewear — Social media reel by THE AD COMPANY.',
+      },
+      {
+        src: socialEpProtects,
+        alt: 'EP Packaging — Packaging That Protects by THE AD COMPANY.',
+      },
+      {
+        src: socialOpacDuo,
+        alt: 'OPAC Eyewear — Visible By Choice duo campaign by THE AD COMPANY.',
+      },
+      {
+        src: socialOpacSpider,
+        alt: 'OPAC Eyewear — Collection 001 editorial by THE AD COMPANY.',
+      },
+      {
+        src: socialOpacMen,
+        alt: 'OPAC Eyewear — Men portrait campaign by THE AD COMPANY.',
+      },
+      {
+        src: socialOpacWoman,
+        alt: 'OPAC Eyewear — SS26 Limited campaign by THE AD COMPANY.',
+      },
+      {
+        src: socialBint,
+        alt: 'BINT — Saudi beauty social media campaign by THE AD COMPANY.',
+      },
+      {
+        src: socialLoe,
+        alt: 'LOE Naturals — Brand & packaging social media project by THE AD COMPANY.',
+      },
     ],
     footerCard: {
-      thumb: socialEinhell,
-      thumbAlt: 'Einhell project',
+      thumb: socialEpPerformance,
+      thumbAlt: 'EP Packaging project',
       prefix: 'NEW · ',
-      highlight: 'EINHELL',
+      highlight: 'EP',
       subtitle: 'SOCIAL SET ↗',
       metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
-      metaRight: ['Power tools', 'post series'],
+      metaRight: ['Packaging', 'campaign series'],
     },
   },
 ];

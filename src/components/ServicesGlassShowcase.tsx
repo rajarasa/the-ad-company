@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   GLASS_SERVICES,
   desertBg,
-  socialEinhell,
+  socialEpPerformance,
 } from '../data/servicesGlass';
 import '../styles/services-glass.css';
 
@@ -326,8 +326,8 @@ export default function ServicesGlassShowcase({
         <div className="sg-glass sg-bar">
           <Link className="sg-thumb" to="/services/social-media-management">
             <img
-              src={socialEinhell}
-              alt="Einhell Professional social media posts"
+              src={socialEpPerformance}
+              alt="EP Packaging social media campaign"
               loading="lazy"
               decoding="async"
             />
@@ -340,7 +340,7 @@ export default function ServicesGlassShowcase({
           </Link>
 
           <div className="sg-big">
-            NEW · <span>EINHELL</span>
+            NEW · <span>EP</span>
             <br />
             SOCIAL SET ↗
           </div>
@@ -354,9 +354,9 @@ export default function ServicesGlassShowcase({
           </div>
 
           <div className="sg-cap">
-            Power tools
+            Packaging
             <br />
-            post series
+            campaign series
           </div>
 
           <Link

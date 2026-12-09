@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
 import {
   GLASS_SERVICES,
   desertBg,
   getServiceBySlug,
+  type ServiceWorkItem,
 } from '../data/servicesGlass';
 import '../styles/services-glass.css';
 
@@ -19,10 +20,51 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
   const nextService =
     GLASS_SERVICES[(currentIndex + 1) % GLASS_SERVICES.length];
 
-  const [lightboxImg, setLightboxImg] = useState<{
-    src: string;
-    alt: string;
-  } | null>(null);
+  const [lightboxItem, setLightboxItem] = useState<ServiceWorkItem | null>(
+    null
+  );
+  const swiperRef = useRef<HTMLDivElement>(null);
+  const [swiperPaused, setSwiperPaused] = useState(false);
+  const dragStateRef = useRef({
+    isDown: false,
+    startX: 0,
+    startScrollLeft: 0,
+    dragged: false,
+  });
+
+  const baseItems = service.recentWork;
+  const isSwiper = baseItems.length > 3;
+  const displayItems = isSwiper
+    ? [...baseItems, ...baseItems, ...baseItems]
+    : baseItems;
+
+  const getCycleMetrics = useCallback(() => {
+    const el = swiperRef.current;
+    if (!el || !isSwiper) return { step: 0, cycleWidth: 0 };
+    const first = el.children[0] as HTMLElement | undefined;
+    const second = el.children[1] as HTMLElement | undefined;
+    const midStart = el.children[baseItems.length] as HTMLElement | undefined;
+    const step =
+      first && second ? second.offsetLeft - first.offsetLeft : el.clientWidth / 3;
+    const cycleWidth =
+      first && midStart
+        ? midStart.offsetLeft - first.offsetLeft
+        : step * baseItems.length;
+    return { step, cycleWidth };
+  }, [baseItems.length, isSwiper]);
+
+  const normalizeLoop = useCallback(() => {
+    const el = swiperRef.current;
+    if (!el || !isSwiper) return;
+    const { cycleWidth } = getCycleMetrics();
+    if (!cycleWidth) return;
+
+    if (el.scrollLeft < cycleWidth * 0.5) {
+      el.scrollLeft += cycleWidth;
+    } else if (el.scrollLeft >= cycleWidth * 1.5) {
+      el.scrollLeft -= cycleWidth;
+    }
+  }, [getCycleMetrics, isSwiper]);
 
   useEffect(() => {
     document.title = service.metaTitle;
@@ -33,16 +75,121 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
   }, [service.metaTitle]);
 
   useEffect(() => {
-    if (!lightboxImg) return;
+    if (!lightboxItem) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxImg(null);
+      if (e.key === 'Escape') setLightboxItem(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxImg]);
+  }, [lightboxItem]);
+
+  // Initialize middle loop position & seamless infinite loop normalization (no wheel hijack)
+  useEffect(() => {
+    const el = swiperRef.current;
+    if (!el || !isSwiper) return;
+
+    const initCenter = () => {
+      const { cycleWidth } = getCycleMetrics();
+      if (cycleWidth > 0) {
+        el.scrollLeft = cycleWidth;
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(initCenter);
+
+    let scrollTimer: number | undefined;
+    const onScroll = () => {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(normalizeLoop, 180);
+    };
+
+    el.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', initCenter);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(scrollTimer);
+      el.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', initCenter);
+    };
+  }, [service.slug, isSwiper, getCycleMetrics, normalizeLoop]);
+
+  const scrollSwiper = useCallback(
+    (direction: 'prev' | 'next') => {
+      const el = swiperRef.current;
+      if (!el || !isSwiper) return;
+      normalizeLoop();
+      const { step } = getCycleMetrics();
+      if (!step) return;
+      el.scrollBy({
+        left: direction === 'next' ? step : -step,
+        behavior: 'smooth',
+      });
+    },
+    [getCycleMetrics, isSwiper, normalizeLoop]
+  );
+
+  // Auto-swipe loop every 3.2s
+  useEffect(() => {
+    if (!isSwiper || swiperPaused || lightboxItem) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      scrollSwiper('next');
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [isSwiper, swiperPaused, lightboxItem, scrollSwiper]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isSwiper || e.pointerType === 'touch') return;
+    const el = swiperRef.current;
+    if (!el) return;
+    setSwiperPaused(true);
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.clientX,
+      startScrollLeft: el.scrollLeft,
+      dragged: false,
+    };
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const st = dragStateRef.current;
+    const el = swiperRef.current;
+    if (!st.isDown || !el) return;
+    const dx = e.clientX - st.startX;
+    if (Math.abs(dx) > 6) {
+      st.dragged = true;
+    }
+    el.scrollLeft = st.startScrollLeft - dx;
+    normalizeLoop();
+  };
+
+  const handlePointerUp = () => {
+    if (!dragStateRef.current.isDown) return;
+    dragStateRef.current.isDown = false;
+    setSwiperPaused(false);
+    const el = swiperRef.current;
+    if (el && isSwiper) {
+      const { step } = getCycleMetrics();
+      if (step > 0) {
+        const snapped = Math.round(el.scrollLeft / step) * step;
+        el.scrollTo({ left: snapped, behavior: 'smooth' });
+      }
+    }
+    window.setTimeout(() => {
+      dragStateRef.current.dragged = false;
+    }, 50);
+  };
 
   return (
-    <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-x-clip">
+    <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-hidden">
       <div
         className="sg-desert-bg"
         style={{ backgroundImage: `url(${desertBg})` }}
@@ -268,29 +415,97 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
           </div>
         </section>
 
-        {/* Recent Work Panel */}
+        {/* Recent Work Panel (Infinite 3-Up Horizontal Loop Swiper when > 3 items) */}
         <section className="sg-glass sg-panel" id="work">
           <div className="sg-row">
             <h2>Recent work</h2>
-            <Link className="sg-pill sg-dark" to="/#request-quote">
-              Start a project
-            </Link>
+
+            <div className="flex items-center gap-3">
+              {isSwiper && (
+                <div
+                  className="sg-swiper-controls"
+                  aria-label="Swipe recent work"
+                  onMouseEnter={() => setSwiperPaused(true)}
+                  onMouseLeave={() => setSwiperPaused(false)}
+                >
+                  <button
+                    type="button"
+                    onClick={() => scrollSwiper('prev')}
+                    aria-label="Swipe left"
+                    className="sg-swiper-btn"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollSwiper('next')}
+                    aria-label="Swipe right"
+                    className="sg-swiper-btn"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+
+              <Link className="sg-pill sg-dark" to="/#request-quote">
+                Start a project
+              </Link>
+            </div>
           </div>
 
-          <div className="sg-work">
-            {service.recentWork.map((item, idx) => (
+          <div
+            ref={swiperRef}
+            className={isSwiper ? 'sg-work-swiper' : 'sg-work'}
+            onMouseEnter={() => setSwiperPaused(true)}
+            onMouseLeave={() => {
+              setSwiperPaused(false);
+              handlePointerUp();
+            }}
+            onTouchStart={() => setSwiperPaused(true)}
+            onTouchEnd={() => setSwiperPaused(false)}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+          >
+            {displayItems.map((item, idx) => (
               <button
                 key={`${service.slug}-work-${idx}`}
                 type="button"
-                onClick={() => setLightboxImg(item)}
-                aria-label={`Zoom ${item.alt}`}
+                onClick={() => {
+                  if (dragStateRef.current.dragged) return;
+                  setLightboxItem(item);
+                }}
+                aria-label={
+                  item.type === 'video'
+                    ? `Play ${item.alt}`
+                    : `Zoom ${item.alt}`
+                }
               >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {item.type === 'video' ? (
+                  <>
+                    <video
+                      src={item.src}
+                      poster={item.poster}
+                      muted
+                      loop
+                      playsInline
+                      autoPlay
+                      preload="metadata"
+                    />
+                    <span className="sg-video-badge" aria-hidden="true">
+                      <Play className="h-3 w-3 fill-white" />
+                      Reel
+                    </span>
+                  </>
+                ) : (
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </button>
             ))}
           </div>
@@ -302,7 +517,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
             type="button"
             className="sg-thumb"
             onClick={() =>
-              setLightboxImg({
+              setLightboxItem({
                 src: service.footerCard.thumb,
                 alt: service.footerCard.thumbAlt,
               })
@@ -356,29 +571,42 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxImg && (
+      {/* Lightbox Modal (supports both Image and Video) */}
+      {lightboxItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-          onClick={() => setLightboxImg(null)}
+          onClick={() => setLightboxItem(null)}
           role="dialog"
           aria-modal="true"
           aria-label="Project preview"
         >
           <button
             type="button"
-            onClick={() => setLightboxImg(null)}
+            onClick={() => setLightboxItem(null)}
             aria-label="Close preview"
-            className="fixed top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#161514] shadow-lg hover:bg-[#F37021] hover:text-white transition-colors"
+            className="fixed top-4 right-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#161514] shadow-lg hover:bg-[#F37021] hover:text-white transition-colors"
           >
             <X className="h-5 w-5" />
           </button>
-          <img
-            src={lightboxImg.src}
-            alt={lightboxImg.alt}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[88vh] max-w-[94vw] rounded-2xl object-contain shadow-2xl"
-          />
+
+          {lightboxItem.type === 'video' ? (
+            <video
+              src={lightboxItem.src}
+              poster={lightboxItem.poster}
+              controls
+              autoPlay
+              playsInline
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[88vh] max-w-[94vw] rounded-2xl bg-black shadow-2xl"
+            />
+          ) : (
+            <img
+              src={lightboxItem.src}
+              alt={lightboxItem.alt}
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[88vh] max-w-[94vw] rounded-2xl object-contain shadow-2xl"
+            />
+          )}
         </div>
       )}
     </div>
