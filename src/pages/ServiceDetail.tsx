@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import SeoHead from '../components/SeoHead';
 import {
   GLASS_SERVICES,
   desertBg,
@@ -65,14 +66,6 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
       el.scrollLeft -= cycleWidth;
     }
   }, [getCycleMetrics, isSwiper]);
-
-  useEffect(() => {
-    document.title = service.metaTitle;
-    return () => {
-      document.title =
-        'The Ad Company (theadcompany) | Creative Agency in Dubai';
-    };
-  }, [service.metaTitle]);
 
   useEffect(() => {
     if (!lightboxItem) return;
@@ -190,6 +183,11 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
 
   return (
     <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-hidden">
+      <SeoHead
+        title={service.metaTitle}
+        description={service.metaDescription}
+        path={`/services/${service.slug}`}
+      />
       <div
         className="sg-desert-bg"
         style={{ backgroundImage: `url(${desertBg})` }}
@@ -213,6 +211,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
                 {svc.name}
               </Link>
             ))}
+            <Link to="/services/seo">SEO</Link>
           </nav>
 
           <div className="sg-r">
@@ -248,6 +247,12 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               </Link>
             );
           })}
+          <Link
+            to="/services/seo"
+            className="rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors bg-white/25 text-white border border-white/40 hover:bg-white/40"
+          >
+            SEO Services
+          </Link>
         </nav>
 
         {/* Main Glass Hero Panel */}
@@ -400,25 +405,52 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
           </div>
         </section>
 
-        {/* Process Steps Panel */}
-        <section className="sg-glass sg-panel">
-          <h2>{service.panelHeading}</h2>
-          <p className="sg-intro">{service.panelIntro}</p>
-          <div className="sg-steps">
-            {service.steps.map((step) => (
-              <div key={step.num} className="sg-step">
-                <span className="sg-n">{step.num}</span>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Service Content Sections */}
+        {service.sections.map((sec) => {
+          const colsClass =
+            sec.columns === 2
+              ? 'sg-steps sg-steps-2'
+              : sec.columns === 3
+                ? 'sg-steps sg-steps-3'
+                : 'sg-steps';
 
-        {/* Recent Work Panel (Infinite 3-Up Horizontal Loop Swiper when > 3 items) */}
+          return (
+            <section key={sec.heading} className="sg-glass sg-panel">
+              <h2>{sec.heading}</h2>
+              <p className="sg-intro">{sec.intro}</p>
+
+              {sec.steps && sec.steps.length > 0 && (
+                <div className={colsClass}>
+                  {sec.steps.map((step) => (
+                    <div key={`${sec.heading}-${step.title}`} className="sg-step">
+                      <span className="sg-n">{step.num}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {sec.highlights && sec.highlights.length > 0 && (
+                <div className="sg-steps sg-steps-3">
+                  {sec.highlights.map((item) => (
+                    <div key={item.label} className="sg-step">
+                      <p className="font-bold text-[#161514] text-[0.95rem] mb-1.5">
+                        {item.label}
+                      </p>
+                      <p>{item.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+
+        {/* Selected Work Panel (Infinite 3-Up Horizontal Loop Swiper when > 3 items) */}
         <section className="sg-glass sg-panel" id="work">
           <div className="sg-row">
-            <h2>Recent work</h2>
+            <h2>{service.workHeading}</h2>
 
             <div className="flex items-center gap-3">
               {isSwiper && (
@@ -506,10 +538,26 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
                     decoding="async"
                   />
                 )}
+                <h3 className="sg-work-title">{item.title}</h3>
               </button>
             ))}
           </div>
         </section>
+
+        {/* Optional Bottom Quote CTA Panel */}
+        {service.ctaSection && (
+          <section className="sg-glass sg-panel">
+            <div className="sg-row">
+              <div>
+                <h2>{service.ctaSection.heading}</h2>
+                <p className="sg-intro">{service.ctaSection.intro}</p>
+              </div>
+              <Link className="sg-pill sg-dark shrink-0" to="/#request-quote">
+                {service.ctaSection.buttonText}
+              </Link>
+            </div>
+          </section>
+        )}
 
         {/* Bottom Glass Bar */}
         <div className="sg-glass sg-bar">
@@ -519,6 +567,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
             onClick={() =>
               setLightboxItem({
                 src: service.footerCard.thumb,
+                title: service.footerCard.thumbAlt,
                 alt: service.footerCard.thumbAlt,
               })
             }

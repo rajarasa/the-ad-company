@@ -8,6 +8,7 @@ import Home from './pages/Home';
 const Agency = lazy(() => import('./pages/Agency'));
 const Services = lazy(() => import('./pages/Services'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const SeoServices = lazy(() => import('./pages/SeoServices'));
 
 function PageFallback() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
                   <ServiceDetail forcedSlug="social-media-management" />
                 }
               />
+              <Route path="/services/seo" element={<SeoServices />} />
               <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="*" element={<Home />} />
             </Routes>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Power,
   Phone,
@@ -9,8 +10,10 @@ import {
   ChevronRight,
   CheckCircle2,
   AlertCircle,
+  ArrowUpRight,
 } from 'lucide-react';
 import Reveal from '../components/Reveal';
+import SeoHead from '../components/SeoHead';
 import ServicesGlassShowcase from '../components/ServicesGlassShowcase';
 
 import heroBanner from '../assets/hero-banner.webp';
@@ -125,6 +128,11 @@ export default function Home() {
 
   return (
     <div className="w-full overflow-x-hidden">
+      <SeoHead
+        title="Creative Agency in Dubai | The Ad Company"
+        description="The Ad Company is a Dubai creative agency producing brand films, photography and AI video campaigns. Explore our work or talk to us about managing your social media."
+        path="/"
+      />
       {/* ================= HERO BANNER ================= */}
       <section className="relative z-10 bg-[#D9DBDB] overflow-hidden">
         <div className="relative w-full min-h-[460px] sm:min-h-[540px] lg:min-h-0 lg:aspect-[1920/1079] flex items-center">
@@ -150,15 +158,15 @@ export default function Home() {
           {/* Hero Copy & CTA */}
           <div className="relative z-20 mx-auto w-full lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 pt-14 pb-16 sm:py-20 lg:py-0">
             <div className="animate-hero-fade max-w-[540px] lg:max-w-[42rem]">
-              <h1 className="font-display font-extrabold text-[#000000] text-[44px] sm:text-[62px] md:text-[72px] lg:text-[6.25rem] leading-[0.98] tracking-[-0.03em]">
+              <p className="font-display font-extrabold text-[#000000] text-[44px] sm:text-[62px] md:text-[72px] lg:text-[6.25rem] leading-[0.98] tracking-[-0.03em]">
                 Curiosity
                 <br />
                 Ignited,
-              </h1>
-
-              <p className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12.5px] lg:text-[0.95rem] font-normal tracking-[0.26em] sm:tracking-[0.45em] lg:tracking-[0.64em] text-[#2A2A2A] uppercase">
-                ADVERTISING COMPANY
               </p>
+
+              <h1 className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12.5px] lg:text-[0.95rem] font-normal tracking-[0.26em] sm:tracking-[0.45em] lg:tracking-[0.64em] text-[#2A2A2A] uppercase">
+                Creative Agency in Dubai
+              </h1>
 
               <div className="mt-8 sm:mt-10 lg:mt-[3.8rem] flex flex-wrap items-center gap-3.5 sm:gap-6 lg:gap-[2.15rem]">
                 <button
@@ -217,15 +225,15 @@ export default function Home() {
                 Crafted to Stand Out.
               </p>
 
-              <h2 className="font-display font-extrabold text-[36px] sm:text-[46px] lg:text-[4.15rem] leading-[1.06] tracking-[-0.02em] text-white mb-7 sm:mb-9 lg:mb-[2.75rem]">
+              <p className="font-display font-extrabold text-[36px] sm:text-[46px] lg:text-[4.15rem] leading-[1.06] tracking-[-0.02em] text-white mb-7 sm:mb-9 lg:mb-[2.75rem]">
                 Handpicked.
                 <br />
                 <span className="text-[#F6801F]">Heart</span>-Powered.
-              </h2>
+              </p>
 
-              <h3 className="text-[16px] sm:text-[18px] lg:text-[1.35rem] font-semibold text-white mb-3 lg:mb-[0.85rem]">
-                About Us
-              </h3>
+              <h2 className="text-[16px] sm:text-[18px] lg:text-[1.35rem] font-semibold text-white mb-3 lg:mb-[0.85rem]">
+                About The Ad Company
+              </h2>
 
               <p className="text-[14px] sm:text-[15px] lg:text-[1.02rem] font-light leading-[1.65] text-white/90 max-w-[510px] lg:max-w-[36rem]">
                 We are a young and vibrant creative marketing agency based in
@@ -245,8 +253,8 @@ export default function Home() {
         >
           <Reveal>
             <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
-              <span className="font-light">OUR </span>
-              <span className="font-display font-extrabold">SERVICES</span>
+              <span className="font-light">Our Creative </span>
+              <span className="font-display font-extrabold">Services</span>
             </h2>
           </Reveal>
 
@@ -254,6 +262,46 @@ export default function Home() {
             <ServicesGlassShowcase
               onQuoteClick={() => scrollToSection('request-quote')}
             />
+          </Reveal>
+
+          <Reveal delay={140}>
+            <div className="mt-8 lg:mt-[2.25rem] grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-[1.25rem]">
+              {[
+                {
+                  title: 'Social Media Marketing',
+                  desc: 'Monthly content calendars, Reels, community management and paid social across Instagram, TikTok, LinkedIn and Facebook.',
+                  to: '/services/social-media-management',
+                },
+                {
+                  title: 'Video Production',
+                  desc: 'Brand films, commercial shoots, Reels and event highlights handled from script to colour grade in Dubai.',
+                  to: '/services/videography',
+                },
+                {
+                  title: 'SEO Services',
+                  desc: 'Technical audits, keyword strategy and on-page optimisation built to grow organic search traffic and enquiries.',
+                  to: '/services/seo',
+                },
+              ].map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="group flex flex-col justify-between rounded-[16px] lg:rounded-[1.125rem] border border-white/12 bg-white/[0.04] p-5 lg:p-[1.5rem] hover:border-[#F37021]/70 hover:bg-white/[0.07] transition-all"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-[17px] lg:text-[1.15rem] font-semibold text-white group-hover:text-[#F37021] transition-colors">
+                        {item.title}
+                      </h3>
+                      <ArrowUpRight className="h-4 w-4 lg:h-[1rem] lg:w-[1rem] shrink-0 text-white/60 group-hover:text-[#F37021] transition-colors" />
+                    </div>
+                    <p className="mt-2 text-[13.5px] lg:text-[0.88rem] font-light leading-relaxed text-white/75">
+                      {item.desc}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </Reveal>
         </section>
 
@@ -263,9 +311,12 @@ export default function Home() {
           className="relative z-10 mx-auto max-w-[1160px] lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 py-14 sm:py-20 lg:py-[5rem] scroll-mt-28"
         >
           <Reveal>
+            <p className="text-[11px] lg:text-[0.78rem] font-semibold tracking-[0.28em] text-[#F37021] uppercase mb-2 lg:mb-[0.65rem]">
+              Workfolio
+            </p>
             <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
-              <span className="font-display font-extrabold">WORK</span>
-              <span className="font-light">FOLIO</span>
+              <span className="font-light">Selected </span>
+              <span className="font-display font-extrabold">Work</span>
             </h2>
           </Reveal>
 
@@ -365,9 +416,12 @@ export default function Home() {
           className="relative z-10 mx-auto max-w-[1160px] lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-[4rem] lg:pb-[7rem] scroll-mt-28"
         >
           <Reveal>
+            <p className="text-[11px] lg:text-[0.78rem] font-semibold tracking-[0.28em] text-[#F37021] uppercase mb-2 lg:mb-[0.65rem]">
+              Request a Quote
+            </p>
             <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
-              <span className="font-light">REQUEST A </span>
-              <span className="font-display font-extrabold">QUOTE</span>
+              <span className="font-light">Tell Us About Your </span>
+              <span className="font-display font-extrabold">Project</span>
             </h2>
           </Reveal>
 
@@ -485,9 +539,9 @@ export default function Home() {
               {/* Right Orange Contact Info Panel */}
               <div className="bg-[#F37021] text-white p-6 sm:p-9 md:p-8 lg:px-[2.85rem] lg:py-[3.25rem] flex flex-col justify-between rounded-b-[18px] md:rounded-b-none md:rounded-r-[18px] lg:rounded-r-[1.25rem]">
                 <div>
-                  <h3 className="text-[20px] sm:text-[22px] lg:text-[1.6rem] font-semibold tracking-tight mb-7 lg:mb-[2.5rem]">
+                  <p className="text-[20px] sm:text-[22px] lg:text-[1.6rem] font-semibold tracking-tight mb-7 lg:mb-[2.5rem]">
                     Contact Info
-                  </h3>
+                  </p>
 
                   <ul className="space-y-5 sm:space-y-6 lg:space-y-[1.85rem] text-[14px] sm:text-[15px] lg:text-[1.02rem] font-medium">
                     <li className="flex items-start gap-3.5 lg:gap-[0.95rem]">

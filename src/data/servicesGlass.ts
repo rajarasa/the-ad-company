@@ -18,7 +18,6 @@ import video5 from '../assets/services-zip/video-5.webp';
 import video6 from '../assets/services-zip/video-6.webp';
 import aiMonkey from '../assets/services-zip/ai-monkey.webp';
 
-import socialEpi from '../assets/services-zip/social-epi.webp';
 import socialEpPerformance from '../assets/services-zip/social-ep-performance.webp';
 import socialEpBeyond from '../assets/services-zip/social-ep-beyond.webp';
 import socialEpProtects from '../assets/services-zip/social-ep-protects.webp';
@@ -26,10 +25,6 @@ import socialOpacDuo from '../assets/services-zip/social-opac-duo.webp';
 import socialOpacSpider from '../assets/services-zip/social-opac-spider.webp';
 import socialOpacMen from '../assets/services-zip/social-opac-men.webp';
 import socialOpacWoman from '../assets/services-zip/social-opac-woman.webp';
-import binCVideo from '../assets/services-zip/bin-c.mp4';
-import binCPoster from '../assets/services-zip/bin-c-poster.webp';
-import socialBint from '../assets/services-zip/social-bint.webp';
-import socialLoe from '../assets/services-zip/social-loe.webp';
 
 export { desertBg, socialEpPerformance };
 
@@ -39,8 +34,17 @@ export interface ServiceStep {
   desc: string;
 }
 
+export interface ServiceSection {
+  heading: string;
+  intro: string;
+  columns?: 2 | 3 | 4;
+  steps?: ServiceStep[];
+  highlights?: { label: string; detail: string }[];
+}
+
 export interface ServiceWorkItem {
   src: string;
+  title: string;
   alt: string;
   type?: 'image' | 'video';
   poster?: string;
@@ -59,10 +63,14 @@ export interface GlassServiceItem {
   spec2: string[];
   metaTitle: string;
   metaDescription: string;
-  panelHeading: string;
-  panelIntro: string;
-  steps: ServiceStep[];
+  sections: ServiceSection[];
+  workHeading: string;
   recentWork: ServiceWorkItem[];
+  ctaSection?: {
+    heading: string;
+    intro: string;
+    buttonText: string;
+  };
   footerCard: {
     thumb: string;
     thumbAlt: string;
@@ -79,7 +87,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '01',
     name: 'Videography',
     fullName: 'Videography',
-    heroTitle: 'VIDEOGRAPHY',
+    heroTitle: 'Video Production in Dubai',
     slug: 'videography',
     fp: '50% 24%',
     img: pVideography,
@@ -102,39 +110,86 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Main film + cut-downs',
     ],
-    metaTitle: 'Videography in Dubai | THE AD COMPANY.',
+    metaTitle: 'Video Production in Dubai | Brand Films, Reels & Events',
     metaDescription:
-      'Brand films, Reels and event coverage that keep people watching. Videography services in Dubai, UAE by THE AD COMPANY.',
-    panelHeading: 'Video production in Dubai, from idea to final cut',
-    panelIntro:
-      'We plan, shoot and edit video for brands that need to be seen. Short Reels for social media, longer brand films for your website, and event coverage that captures the day. One team handles everything, so the story stays clear from the first idea to the last frame.',
-    steps: [
+      'Need a brand film, event video or Instagram Reel? Our Dubai crew handles scripting, filming and editing, with versions sized for social media and your website.',
+    sections: [
       {
-        num: '01',
-        title: 'Concept and script',
-        desc: 'We start with your goal and audience, then shape the idea, the message and a simple script or shot list.',
+        heading: 'Videos We Produce',
+        intro:
+          'We plan, shoot and edit video for brands across Dubai and the UAE—combining storytelling, cinema lighting and fast delivery for every screen.',
+        columns: 3,
+        steps: [
+          {
+            num: '01',
+            title: 'Brand Films and Commercials',
+            desc: 'Hero brand films, product launch commercials and corporate stories filmed in our studio or on location across Dubai.',
+          },
+          {
+            num: '02',
+            title: 'Social Media Reels',
+            desc: 'Vertical short-form videos crafted with tight pacing, hooks and subtitles for Instagram Reels, TikTok and paid campaigns.',
+          },
+          {
+            num: '03',
+            title: 'Event Coverage and Highlight Films',
+            desc: 'Multi-camera coverage, leadership interviews and atmospheric highlight films capturing key moments from your launch or event.',
+          },
+        ],
       },
       {
-        num: '02',
-        title: 'Pre-production',
-        desc: 'Locations, casting, styling, schedule and equipment are planned before the shoot, so the day runs smoothly.',
-      },
-      {
-        num: '03',
-        title: 'Shoot',
-        desc: 'Our crew handles camera, lighting and sound on set or on location anywhere in the UAE.',
-      },
-      {
-        num: '04',
-        title: 'Edit and delivery',
-        desc: 'We edit, colour grade and add music and subtitles, then deliver versions sized for Reels, TikTok, YouTube and your website.',
+        heading: 'From Brief to Final Cut',
+        intro:
+          'One dedicated Dubai production team handles every stage, keeping the visual direction clear from initial brief to final delivery.',
+        columns: 4,
+        steps: [
+          {
+            num: '01',
+            title: 'Concept and Script',
+            desc: 'We align on your goal and audience, then shape the creative angle, script and structured shot list.',
+          },
+          {
+            num: '02',
+            title: 'Pre-Production Planning',
+            desc: 'Locations, casting, styling, crew call sheets and camera packages are locked before shoot day.',
+          },
+          {
+            num: '03',
+            title: 'Filming on Location',
+            desc: 'Our crew manages camera movement, lighting and crisp location audio anywhere in Dubai and across the UAE.',
+          },
+          {
+            num: '04',
+            title: 'Editing, Colour Grading and Sound',
+            desc: 'We cut the story, grade the footage, mix music and sound, and export tailored masters for social and web.',
+          },
+        ],
       },
     ],
+    workHeading: 'Featured Video Projects',
     recentWork: [
-      { src: videoDodge, alt: 'Videography project by THE AD COMPANY.' },
-      { src: video2, alt: 'Videography project by THE AD COMPANY.' },
-      { src: video4, alt: 'Videography project by THE AD COMPANY.' },
+      {
+        src: videoDodge,
+        title: 'Dodge — Desert Shoot Campaign',
+        alt: 'Dodge Desert Shoot video production by THE AD COMPANY.',
+      },
+      {
+        src: video2,
+        title: 'Dubai Automotive Commercial',
+        alt: 'Automotive commercial video production by THE AD COMPANY.',
+      },
+      {
+        src: video4,
+        title: 'Brand Story Film Production',
+        alt: 'Brand commercial film project by THE AD COMPANY.',
+      },
     ],
+    ctaSection: {
+      heading: 'Get a Video Production Quote',
+      intro:
+        'Planning a brand film, product shoot, Instagram Reels batch or event coverage in Dubai? Tell us your timeline and deliverables for a custom quote.',
+      buttonText: 'Request video quote',
+    },
     footerCard: {
       thumb: videoDodge,
       thumbAlt: 'Dodge project',
@@ -149,7 +204,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '02',
     name: 'Photography',
     fullName: 'Photography',
-    heroTitle: 'PHOTOGRAPHY',
+    heroTitle: 'Commercial Photography in Dubai',
     slug: 'photography',
     fp: '50% 18%',
     img: pPhotography,
@@ -172,38 +227,74 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Edited image sets',
     ],
-    metaTitle: 'Photography in Dubai | THE AD COMPANY.',
+    metaTitle: 'Commercial Photography in Dubai | The Ad Company',
     metaDescription:
-      'Product, portrait and campaign photography shot in our studio or on location. Photography services in Dubai, UAE by THE AD COMPANY.',
-    panelHeading: 'Photography that stops the scroll',
-    panelIntro:
-      'Fashion, portraits, products and themed campaigns, lit and styled with care. Every frame is planned to stand out on a busy feed and to look just as good on a billboard or your website.',
-    steps: [
+      'Book a studio or location shoot in Dubai for products, portraits or fashion campaigns. Get retouched images ready for your website, social channels and print ads.',
+    sections: [
       {
-        num: '01',
-        title: 'Creative direction',
-        desc: 'We agree on the look, the mood and the shot list, and share a moodboard before anything is booked.',
+        heading: 'Photography for Brands and Campaigns',
+        intro:
+          'Every frame is art-directed, lit and styled to stand out on a busy feed while meeting billboard and print resolution standards.',
+        columns: 3,
+        steps: [
+          {
+            num: '01',
+            title: 'Product Photography',
+            desc: 'Crisp studio packshots, tabletop scenes and styled product imagery built for e-commerce, packaging and ad campaigns.',
+          },
+          {
+            num: '02',
+            title: 'Fashion and Campaign Photography',
+            desc: 'Editorial lookbooks, seasonal launches and key visuals shot on seamless sets or iconic Dubai locations.',
+          },
+          {
+            num: '03',
+            title: 'Portrait Photography',
+            desc: 'Expressive founder portraits, team headshots and character studies crafted with controlled studio lighting.',
+          },
+        ],
       },
       {
-        num: '02',
-        title: 'Planning',
-        desc: 'Studio or location, models, styling, props and make-up are arranged around your brand.',
+        heading: 'Planning Your Photoshoot',
+        intro:
+          'Structured pre-production ensures shoot days run smoothly with zero guesswork on lighting, styling or framing.',
+        columns: 2,
+        steps: [
+          {
+            num: '01',
+            title: 'Creative Direction and Moodboards',
+            desc: 'We align on visual references, palette, set styling and a clear shot list before cameras roll.',
+          },
+          {
+            num: '02',
+            title: 'Studio and Location Shoots',
+            desc: 'Models, props, lighting and tethered on-set review so your team can approve shots live as we shoot.',
+          },
+        ],
       },
       {
-        num: '03',
-        title: 'Shoot day',
-        desc: 'We light and shoot each set-up, checking images on screen as we go so you can give feedback live.',
-      },
-      {
-        num: '04',
-        title: 'Retouch and delivery',
-        desc: 'Selected images are colour corrected and retouched, then delivered in sizes for print, web and social media.',
+        heading: 'Retouching and Image Delivery',
+        intro:
+          'Selected selects undergo careful colour grading, skin and surface retouching, and multi-ratio exporting—giving you print-ready high-resolution files alongside lightweight web and social sets.',
       },
     ],
+    workHeading: 'Selected Photography Work',
     recentWork: [
-      { src: btsStudio, alt: 'Photography project by THE AD COMPANY.' },
-      { src: portraitBroom, alt: 'Photography project by THE AD COMPANY.' },
-      { src: portraitDark, alt: 'Photography project by THE AD COMPANY.' },
+      {
+        src: btsStudio,
+        title: 'Dubai Studio BTS Campaign',
+        alt: 'Dubai studio behind-the-scenes photography by THE AD COMPANY.',
+      },
+      {
+        src: portraitBroom,
+        title: 'Halloween Studio Portrait Series',
+        alt: 'Halloween studio portrait photography by THE AD COMPANY.',
+      },
+      {
+        src: portraitDark,
+        title: 'Dark Editorial Portrait Shoot',
+        alt: 'Dark editorial portrait photography by THE AD COMPANY.',
+      },
     ],
     footerCard: {
       thumb: portraitWitch,
@@ -219,7 +310,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '03',
     name: 'AI Video',
     fullName: 'AI Video Creation',
-    heroTitle: 'AI VIDEO CREATION',
+    heroTitle: 'AI Video Production in Dubai',
     slug: 'ai-video-creation',
     fp: '40% 28%',
     img: pAiVideo,
@@ -242,39 +333,81 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Every format you need',
     ],
-    metaTitle: 'AI Video Creation in Dubai | THE AD COMPANY.',
+    metaTitle: 'AI Video Production in Dubai | The Ad Company',
     metaDescription:
-      'AI ads, characters and visuals that would cost a fortune to film. AI Video Creation services in Dubai, UAE by THE AD COMPANY.',
-    panelHeading: 'AI video and visuals for bold brands',
-    panelIntro:
-      'Some ideas are too expensive, too risky or simply impossible to film. With AI we create characters, worlds and full video ads in days instead of months, then finish them by hand so they look polished and on-brand.',
-    steps: [
+      'Create AI video ads with original characters and scenes built around your brand. Our Dubai team develops the script, shapes the visuals and edits the final film.',
+    sections: [
       {
-        num: '01',
-        title: 'Idea and script',
-        desc: 'We write the concept and script around your product, audience and platform.',
+        heading: 'AI Video Ads for Brands',
+        intro:
+          'Turn ambitious creative concepts—that would otherwise require months of CGI or costly location builds—into distinctive video campaigns built around your brand.',
+        columns: 2,
+        steps: [
+          {
+            num: '01',
+            title: 'Campaign Concepts',
+            desc: 'High-impact launch hooks, surreal product visuals and playful story angles engineered to capture attention on social feeds.',
+          },
+          {
+            num: '02',
+            title: 'Original Characters and Worlds',
+            desc: 'Consistent brand mascots, custom environments and stylised visual universes designed specifically for your identity.',
+          },
+        ],
       },
       {
-        num: '02',
-        title: 'Look and characters',
-        desc: 'We design the visual style and any characters, and share stills for your approval first.',
-      },
-      {
-        num: '03',
-        title: 'Generate and refine',
-        desc: 'Scenes are generated, selected and refined until every shot matches the approved look.',
-      },
-      {
-        num: '04',
-        title: 'Edit, sound and delivery',
-        desc: 'We edit the scenes together with music, voice-over and text, and deliver in every format you need.',
+        heading: 'How We Create an AI Video',
+        intro:
+          'We pair generative AI workflows with hands-on art direction, sound design and finishing so every film looks cohesive and polished.',
+        columns: 4,
+        steps: [
+          {
+            num: '01',
+            title: 'Idea and Script',
+            desc: 'We write the concept and script tailored to your product, audience and campaign platform.',
+          },
+          {
+            num: '02',
+            title: 'Character and Scene Design',
+            desc: 'We design the visual style and characters, sharing approved style frames before animating shots.',
+          },
+          {
+            num: '03',
+            title: 'Video Generation and Refinement',
+            desc: 'Every shot is generated, curated and refined so motion, lighting and continuity stay tight.',
+          },
+          {
+            num: '04',
+            title: 'Editing, Sound and Voiceover',
+            desc: 'We edit scenes together with custom music, sound effects, voice-over and text in every required ratio.',
+          },
+        ],
       },
     ],
+    workHeading: 'Selected AI Video Projects',
     recentWork: [
-      { src: aiChameleon2, alt: 'AI Video Creation project by THE AD COMPANY.' },
-      { src: video5, alt: 'AI Video Creation project by THE AD COMPANY.' },
-      { src: video6, alt: 'AI Video Creation project by THE AD COMPANY.' },
+      {
+        src: aiChameleon2,
+        title: 'Chameleon Studio Concept',
+        alt: 'Chameleon AI video creation project by THE AD COMPANY.',
+      },
+      {
+        src: video5,
+        title: 'Animals at Work — Office Series',
+        alt: 'Animals at Work AI office series by THE AD COMPANY.',
+      },
+      {
+        src: video6,
+        title: 'Animals at Work — Character Campaign',
+        alt: 'Animals at Work character campaign by THE AD COMPANY.',
+      },
     ],
+    ctaSection: {
+      heading: 'Discuss Your AI Video Idea',
+      intro:
+        'Have an imaginative concept, mascot or launch campaign in mind? Share your brief with our Dubai AI studio and we will map out the visual direction.',
+      buttonText: 'Discuss your idea',
+    },
     footerCard: {
       thumb: aiMonkey,
       thumbAlt: 'AI project',
@@ -289,7 +422,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '04',
     name: 'Social Media',
     fullName: 'Social Media Management',
-    heroTitle: 'SOCIAL MEDIA MANAGEMENT',
+    heroTitle: 'Social Media Marketing in Dubai',
     slug: 'social-media-management',
     fp: '50% 22%',
     img: pSocialMedia,
@@ -312,76 +445,123 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Monthly, approved by you',
     ],
-    metaTitle: 'Social Media Management in Dubai | THE AD COMPANY.',
+    metaTitle: 'Social Media Management in Dubai | The Ad Company',
     metaDescription:
-      'Strategy, content and posting handled every month, so you can run your business. Social Media Management services in Dubai, UAE by THE AD COMPANY.',
-    panelHeading: 'Social media handled, start to finish',
-    panelIntro:
-      'We build the look of your page, create the posts and keep your accounts active and consistent. You approve the plan, and we take care of the design, captions, posting and replies.',
-    steps: [
+      'Get a monthly content calendar for Instagram, TikTok, LinkedIn and Facebook. Our Dubai team creates posts and Reels, publishes content, handles replies and reports on results.',
+    sections: [
       {
-        num: '01',
-        title: 'Audit and strategy',
-        desc: 'We review your current pages and competitors, then set clear goals, content themes and a posting rhythm.',
+        heading: 'Social Media Strategy',
+        intro:
+          'Every active feed starts with a clear plan built around your audience in Dubai and across the UAE.',
+        columns: 2,
+        steps: [
+          {
+            num: '01',
+            title: 'Account and Competitor Review',
+            desc: 'We audit your current channels, positioning and local competitors to set clear content pillars and posting goals.',
+          },
+          {
+            num: '02',
+            title: 'Monthly Content Calendar',
+            desc: 'Each month you receive a structured calendar of posts, Stories and Reels to review and approve ahead of launch.',
+          },
+        ],
       },
       {
-        num: '02',
-        title: 'Content calendar',
-        desc: 'Each month you receive a calendar of posts, stories and Reels to review and approve.',
+        heading: 'Social Media Content Creation',
+        intro:
+          'We design and produce every post in-house—combining visual polish with hooks written to earn attention and saves.',
+        columns: 2,
+        steps: [
+          {
+            num: '01',
+            title: 'Reels and Short-Form Video',
+            desc: 'Vertical video concepts, edits, motion titles and pacing crafted specifically for Instagram Reels and TikTok discovery.',
+          },
+          {
+            num: '02',
+            title: 'Posts, Stories and Captions',
+            desc: 'Campaign graphics, carousels, interactive Stories and brand-aligned copywriting with targeted hashtags.',
+          },
+        ],
       },
       {
-        num: '03',
-        title: 'Create and post',
-        desc: 'We design the posts, write the captions and hashtags, and publish them on schedule.',
+        heading: 'Account Management and Reporting',
+        intro:
+          'Once approved, our team handles day-to-day execution and turns performance insights into sharper monthly results.',
+        columns: 3,
+        steps: [
+          {
+            num: '01',
+            title: 'Publishing and Scheduling',
+            desc: 'Consistent posting across Instagram, TikTok, LinkedIn and Facebook timed to peak UAE engagement windows.',
+          },
+          {
+            num: '02',
+            title: 'Community Management',
+            desc: 'Prompt, brand-safe replies to comments and DMs so your audience feels heard while you run your business.',
+          },
+          {
+            num: '03',
+            title: 'Monthly Performance Reports',
+            desc: 'Simple, clear reports highlighting reach, engagement, audience growth and top-performing content formats.',
+          },
+        ],
       },
       {
-        num: '04',
-        title: 'Engage and report',
-        desc: 'We reply to comments and messages, and share a simple monthly report on what worked.',
+        heading: 'Paid Social Media Advertising',
+        intro:
+          'Alongside organic growth, we plan, launch and optimise paid social campaigns across Meta (Instagram and Facebook), TikTok and LinkedIn—combining UAE geo-targeting, creative A/B testing, retargeting funnels and clear lead or conversion tracking so every dirham works harder.',
+        highlights: [
+          {
+            label: 'Instagram & Facebook (Meta Ads)',
+            detail:
+              'Reels, Stories and carousel ad sets structured for awareness, WhatsApp enquiries and website conversions across the UAE.',
+          },
+          {
+            label: 'TikTok Ads',
+            detail:
+              'Native vertical spark ads and short-form hook variations built to reach high-intent younger audiences in Dubai.',
+          },
+          {
+            label: 'LinkedIn Campaigns',
+            detail:
+              'B2B lead generation and decision-maker targeting by industry, role and company size for corporate services.',
+          },
+        ],
       },
     ],
+    workHeading: 'Social Media Work',
     recentWork: [
       {
-        src: socialEpi,
-        alt: 'EP Packaging — 6-panel social media campaign by THE AD COMPANY.',
-      },
-      {
         src: socialEpBeyond,
+        title: 'EP Packaging — Beyond The Package',
         alt: 'EP Packaging — Beyond The Package by THE AD COMPANY.',
       },
       {
-        src: binCVideo,
-        type: 'video',
-        poster: binCPoster,
-        alt: 'OPAC Eyewear — Social media reel by THE AD COMPANY.',
-      },
-      {
         src: socialEpProtects,
+        title: 'EP Packaging — Packaging That Protects',
         alt: 'EP Packaging — Packaging That Protects by THE AD COMPANY.',
       },
       {
         src: socialOpacDuo,
+        title: 'OPAC Eyewear — Visible By Choice',
         alt: 'OPAC Eyewear — Visible By Choice duo campaign by THE AD COMPANY.',
       },
       {
         src: socialOpacSpider,
+        title: 'OPAC Eyewear — Collection 001',
         alt: 'OPAC Eyewear — Collection 001 editorial by THE AD COMPANY.',
       },
       {
         src: socialOpacMen,
+        title: 'OPAC Eyewear — Men Portrait Campaign',
         alt: 'OPAC Eyewear — Men portrait campaign by THE AD COMPANY.',
       },
       {
         src: socialOpacWoman,
+        title: 'OPAC Eyewear — SS26 Limited',
         alt: 'OPAC Eyewear — SS26 Limited campaign by THE AD COMPANY.',
-      },
-      {
-        src: socialBint,
-        alt: 'BINT — Saudi beauty social media campaign by THE AD COMPANY.',
-      },
-      {
-        src: socialLoe,
-        alt: 'LOE Naturals — Brand & packaging social media project by THE AD COMPANY.',
       },
     ],
     footerCard: {

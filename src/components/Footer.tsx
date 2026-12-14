@@ -37,9 +37,9 @@ export default function Footer() {
       <div className="mx-auto max-w-[1220px] lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 pt-12 pb-12 lg:pt-[3.75rem] lg:pb-[3.5rem]">
         {/* Top Row: Connect With Us + White/Orange Logo */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-12 lg:mb-[3.5rem]">
-          <h2 className="text-[24px] sm:text-[26px] lg:text-[1.85rem] font-semibold tracking-tight text-white">
+          <p className="text-[24px] sm:text-[26px] lg:text-[1.85rem] font-semibold tracking-tight text-white">
             Connect With Us
-          </h2>
+          </p>
           <Link
             to="/"
             onClick={(e) => handleLinkClick('/', undefined, e)}
@@ -59,9 +59,9 @@ export default function Footer() {
           {/* Column 1: Menu */}
           <div className="flex flex-col justify-between">
             <div>
-              <h3 className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
+              <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
                 Menu
-              </h3>
+              </p>
               <ul className="space-y-1.5 lg:space-y-[0.45rem]">
                 {FOOTER_MENU.map((item) => (
                   <li key={item.label}>
@@ -84,9 +84,9 @@ export default function Footer() {
 
           {/* Column 2: Get Social (Active Channels Only) */}
           <div>
-            <h3 className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
+            <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
               Get Social
-            </h3>
+            </p>
             <div className="flex items-center gap-3.5 lg:gap-[0.9rem]">
               {/* Instagram */}
               <a
@@ -120,9 +120,9 @@ export default function Footer() {
 
           {/* Column 3: Contact */}
           <div>
-            <h3 className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
+            <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
               Contact
-            </h3>
+            </p>
             <ul className="space-y-4 lg:space-y-[1.15rem]">
               <li>
                 <a
@@ -158,9 +158,9 @@ export default function Footer() {
 
           {/* Column 4: Location */}
           <div>
-            <h3 className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
+            <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
               Location
-            </h3>
+            </p>
             <div className="inline-flex items-start gap-3 lg:gap-[0.75rem] text-[15px] lg:text-[1.06rem] font-light text-[#D4D4D4] leading-relaxed">
               <MapPin className="h-5 w-5 lg:h-[1.25rem] lg:w-[1.25rem] shrink-0 text-[#F37021] mt-1" />
               <div>

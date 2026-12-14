@@ -255,7 +255,6 @@ export default function ServicesGlassShowcase({
             style={{ backgroundImage: `url(${desertBg})` }}
           >
             <div className="sg-t">
-              <h3 className="sr-only">Our Services</h3>
               <b className={`sg-fade ${fading ? 'sg-out' : ''}`}>
                 {active.name.toUpperCase()}
               </b>
