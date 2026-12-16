@@ -15,8 +15,8 @@ export default function Services() {
   return (
     <div className="paper-grain-section w-full overflow-hidden">
       <SeoHead
-        title="Creative & Social Media Services in Dubai | The Ad Company"
-        description="Explore five ways to work with our Dubai team: video production, commercial photography, AI video, social media management and SEO."
+        title="Creative & Digital Marketing Services in Dubai | The Ad Co."
+        description="Creative and digital marketing services in Dubai: video production, product photography, AI video, social media marketing and SEO, all from one team."
         path="/services"
       />
 
@@ -41,7 +41,7 @@ export default function Services() {
             </p>
 
             <h1 className="mt-4 lg:mt-[1rem] text-[20px] sm:text-[26px] lg:text-[1.75rem] font-bold tracking-tight text-[#222222]">
-              Creative Agency Services in Dubai
+              Creative &amp; Digital Marketing Services in Dubai
             </h1>
 
             <p className="mt-6 sm:mt-8 lg:mt-[2rem] text-[15.5px] sm:text-[17px] lg:text-[1.15rem] font-semibold text-[#111111] leading-snug">
@@ -72,13 +72,6 @@ export default function Services() {
                   <ArrowUpRight className="h-3.5 w-3.5 lg:h-[0.88rem] lg:w-[0.88rem]" />
                 </Link>
               ))}
-              <Link
-                to="/services/seo"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#222222]/15 bg-white/80 px-4 py-1.5 lg:px-[1rem] lg:py-[0.4rem] text-[13px] lg:text-[0.84rem] font-medium text-[#222222] hover:border-[#F37021] hover:bg-[#F37021] hover:text-white transition-colors"
-              >
-                <span>SEO Services</span>
-                <ArrowUpRight className="h-3.5 w-3.5 lg:h-[0.88rem] lg:w-[0.88rem]" />
-              </Link>
             </div>
           </Reveal>
 

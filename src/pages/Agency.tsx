@@ -26,7 +26,7 @@ export default function Agency() {
   return (
     <div className="paper-grain-section w-full overflow-hidden">
       <SeoHead
-        title="About The Ad Company | Dubai Creative Agency"
+        title="About The Ad Company | Creative Agency in Dubai"
         description="Get to know The Ad Company, a creative agency based in Dubai South. Discover our approach to telling brand stories through film, photography and social content."
         path="/agency"
       />

@@ -18,23 +18,16 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
   const { slug } = useParams<{ slug: string }>();
   const service = getServiceBySlug(forcedSlug ?? slug);
   const currentIndex = GLASS_SERVICES.findIndex((s) => s.slug === service.slug);
-  const isLastStudioService = currentIndex === GLASS_SERVICES.length - 1;
-  const totalServicesCount = GLASS_SERVICES.length + 1; // Includes /services/seo as Service 05
-  const nextServiceCard = isLastStudioService
-    ? {
-        slug: 'seo',
-        name: 'SEO',
-        fullName: 'SEO Services in Dubai',
-        img: GLASS_SERVICES[0].img,
-        alt: 'SEO Services in Dubai — Technical audits, keyword research and on-page optimisation by The Ad Company',
-      }
-    : {
-        slug: GLASS_SERVICES[currentIndex + 1].slug,
-        name: GLASS_SERVICES[currentIndex + 1].name,
-        fullName: GLASS_SERVICES[currentIndex + 1].fullName,
-        img: GLASS_SERVICES[currentIndex + 1].img,
-        alt: GLASS_SERVICES[currentIndex + 1].heroAlt,
-      };
+  const totalServicesCount = GLASS_SERVICES.length;
+  const nextService =
+    GLASS_SERVICES[(currentIndex + 1) % GLASS_SERVICES.length];
+  const nextServiceCard = {
+    slug: nextService.slug,
+    name: nextService.name,
+    fullName: nextService.fullName,
+    img: nextService.img,
+    alt: nextService.heroAlt,
+  };
 
   const [lightboxItem, setLightboxItem] = useState<ServiceWorkItem | null>(
     null
@@ -226,7 +219,6 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
                 {svc.name}
               </Link>
             ))}
-            <Link to="/services/seo">SEO</Link>
           </nav>
 
           <div className="sg-r">
@@ -262,12 +254,6 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               </Link>
             );
           })}
-          <Link
-            to="/services/seo"
-            className="rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors bg-white/25 text-white border border-white/40 hover:bg-white/40"
-          >
-            SEO Services
-          </Link>
         </nav>
 
         {/* Main Glass Hero Panel */}

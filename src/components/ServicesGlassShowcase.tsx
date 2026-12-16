@@ -219,7 +219,7 @@ export default function ServicesGlassShowcase({
               <img
                 className="sg-full"
                 src={next.img}
-                alt={next.fullName}
+                alt={next.heroAlt}
                 loading="lazy"
                 decoding="async"
               />
@@ -272,7 +272,7 @@ export default function ServicesGlassShowcase({
             <img
               className={`sg-fig-photo ${fading ? 'sg-out' : ''}`}
               src={active.img}
-              alt={`${active.fullName} by THE AD COMPANY.`}
+              alt={active.heroAlt}
               loading="lazy"
               decoding="async"
               style={{ objectPosition: active.fp }}

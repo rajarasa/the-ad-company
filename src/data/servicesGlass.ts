@@ -3,6 +3,7 @@ import pVideography from '../assets/services-zip/p-videography.webp';
 import pPhotography from '../assets/services-zip/p-photography.webp';
 import pAiVideo from '../assets/services-zip/p-ai-video-creation.webp';
 import pSocialMedia from '../assets/services-zip/p-social-media-management.webp';
+import pSeoAgency from '../assets/services-zip/p-seo-agency.webp';
 
 import videoDodge from '../assets/services-zip/video-dodge.webp';
 import video2 from '../assets/services-zip/video-2.webp';
@@ -26,7 +27,7 @@ import socialOpacSpider from '../assets/services-zip/social-opac-spider.webp';
 import socialOpacMen from '../assets/services-zip/social-opac-men.webp';
 import socialOpacWoman from '../assets/services-zip/social-opac-woman.webp';
 
-export { desertBg, socialEpPerformance };
+export { desertBg, pSeoAgency, socialEpPerformance };
 
 export interface ServiceStep {
   num: string;
@@ -88,7 +89,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '01',
     name: 'Videography',
     fullName: 'Videography',
-    heroTitle: 'Video Production in Dubai',
+    heroTitle: 'Video Production Company in Dubai',
     heroAlt: 'Video production crew and camera setup in Dubai by The Ad Company',
     slug: 'videography',
     fp: '50% 24%',
@@ -112,9 +113,9 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Main film + cut-downs',
     ],
-    metaTitle: 'Video Production in Dubai | Brand Films, Reels & Events',
+    metaTitle: 'Video Production Company in Dubai | The Ad Company',
     metaDescription:
-      'Need a brand film, event video or Instagram Reel? Our Dubai crew handles scripting, filming and editing, with versions sized for social media and your website.',
+      'Video production company in Dubai for brand films, corporate videos, Reels and events. We script, film and edit, with cuts sized for social media and web.',
     sections: [
       {
         heading: 'Videos We Produce',
@@ -206,7 +207,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '02',
     name: 'Photography',
     fullName: 'Photography',
-    heroTitle: 'Commercial Photography in Dubai',
+    heroTitle: 'Product & Commercial Photography in Dubai',
     heroAlt: 'Commercial studio portrait photography lighting in Dubai by The Ad Company',
     slug: 'photography',
     fp: '50% 18%',
@@ -230,9 +231,9 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Edited image sets',
     ],
-    metaTitle: 'Commercial Photography in Dubai | The Ad Company',
+    metaTitle: 'Product & Commercial Photography Dubai | The Ad Company',
     metaDescription:
-      'Book a studio or location shoot in Dubai for products, portraits or fashion campaigns. Get retouched images ready for your website, social channels and print ads.',
+      'Product and commercial photography in Dubai. Studio or location shoots for products, fashion and portraits, retouched and ready for web, social and print.',
     sections: [
       {
         heading: 'Photography for Brands and Campaigns',
@@ -426,7 +427,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '04',
     name: 'Social Media',
     fullName: 'Social Media Management',
-    heroTitle: 'Social Media Marketing in Dubai',
+    heroTitle: 'Social Media Marketing Agency in Dubai',
     heroAlt: 'Social media campaign production and strategy studio in Dubai by The Ad Company',
     slug: 'social-media-management',
     fp: '50% 22%',
@@ -450,9 +451,9 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Monthly, approved by you',
     ],
-    metaTitle: 'Social Media Marketing in Dubai | The Ad Company',
+    metaTitle: 'Social Media Marketing Agency in Dubai | The Ad Company',
     metaDescription:
-      'Get a monthly content calendar for Instagram, TikTok, LinkedIn and Facebook. Our Dubai team creates posts and Reels, publishes content, handles replies and reports on results.',
+      'Social media marketing agency in Dubai. Monthly content for Instagram, TikTok, LinkedIn and Facebook: posts, Reels, community management, paid ads and reports.',
     sections: [
       {
         heading: 'Social Media Strategy',
@@ -577,6 +578,50 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       subtitle: 'SOCIAL SET ↗',
       metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
       metaRight: ['Packaging', 'campaign series'],
+    },
+  },
+  {
+    num: '05',
+    name: 'SEO',
+    fullName: 'SEO Services',
+    heroTitle: 'SEO Agency in Dubai',
+    heroAlt: 'SEO analytics and Google rankings report by The Ad Company Dubai',
+    slug: 'seo',
+    fp: '50% 50%',
+    img: pSeoAgency,
+    chip: ['Search growth', 'Audits · rankings'],
+    spec: [
+      'SEO Agency',
+      'By The Ad Co. studio',
+      'Dubai, UAE',
+      '',
+      'Includes',
+      'Technical SEO audits',
+      'Keyword research',
+      'On-page optimisation',
+    ],
+    spec2: [
+      'Focus:',
+      'Google Search · Maps',
+      'Speed · Structure',
+      '',
+      'Delivery:',
+      'Monthly SEO reports',
+    ],
+    metaTitle: 'SEO Agency in Dubai | SEO Services | The Ad Company',
+    metaDescription:
+      'SEO agency in Dubai offering technical audits, keyword research and on-page SEO to grow your Google rankings, organic traffic and enquiries across the UAE.',
+    sections: [],
+    workHeading: 'How We Approach Your Website',
+    recentWork: [],
+    footerCard: {
+      thumb: videoDodge,
+      thumbAlt: 'Dodge SUV desert commercial shoot in Dubai by The Ad Company',
+      prefix: 'NEW · ',
+      highlight: 'DODGE',
+      subtitle: 'DESERT SHOOT ↗',
+      metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
+      metaRight: ['Car film', 'behind the scenes'],
     },
   },
 ];

@@ -1,7 +1,16 @@
 {
-  "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path+/", "destination": "/:path+", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/agency", "destination": "/_routes/agency.html" },
+    { "source": "/services", "destination": "/_routes/services.html" },
+    { "source": "/services/videography", "destination": "/_routes/services/videography.html" },
+    { "source": "/services/photography", "destination": "/_routes/services/photography.html" },
+    { "source": "/services/ai-video-creation", "destination": "/_routes/services/ai-video-creation.html" },
+    { "source": "/services/social-media-management", "destination": "/_routes/services/social-media-management.html" },
+    { "source": "/services/seo", "destination": "/_routes/services/seo.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

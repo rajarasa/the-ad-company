@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
-import { GLASS_SERVICES, desertBg } from '../data/servicesGlass';
-import service07 from '../assets/service-07.webp';
+import { GLASS_SERVICES, desertBg, pSeoAgency } from '../data/servicesGlass';
 import '../styles/services-glass.css';
 
 const SEO_SECTIONS = [
@@ -80,8 +79,8 @@ export default function SeoServices() {
   return (
     <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-hidden">
       <SeoHead
-        title="SEO Services in Dubai | The Ad Company"
-        description="Grow organic traffic and enquiries with SEO from our Dubai team. Technical audits, keyword research and on-page fixes, with clear monthly reporting."
+        title="SEO Agency in Dubai | SEO Services | The Ad Company"
+        description="SEO agency in Dubai offering technical audits, keyword research and on-page SEO to grow your Google rankings, organic traffic and enquiries across the UAE."
         path="/services/seo"
       />
 
@@ -100,13 +99,14 @@ export default function SeoServices() {
 
           <nav className="sg-links" aria-label="Services">
             {GLASS_SERVICES.map((svc) => (
-              <Link key={svc.slug} to={`/services/${svc.slug}`}>
+              <Link
+                key={svc.slug}
+                to={`/services/${svc.slug}`}
+                aria-current={svc.slug === 'seo' ? 'page' : undefined}
+              >
                 {svc.name}
               </Link>
             ))}
-            <Link to="/services/seo" aria-current="page">
-              SEO
-            </Link>
           </nav>
 
           <div className="sg-r">
@@ -130,17 +130,15 @@ export default function SeoServices() {
             <Link
               key={svc.slug}
               to={`/services/${svc.slug}`}
-              className="rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors bg-white/25 text-white border border-white/40 hover:bg-white/40"
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
+                svc.slug === 'seo'
+                  ? 'bg-[#F37021] text-white'
+                  : 'bg-white/25 text-white border border-white/40 hover:bg-white/40'
+              }`}
             >
               {svc.name}
             </Link>
           ))}
-          <Link
-            to="/services/seo"
-            className="rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors bg-[#F37021] text-white"
-          >
-            SEO Services
-          </Link>
         </nav>
 
         {/* Main Glass Hero Panel (matches 01–04 structure + Next 5/5 loop to Videography) */}
@@ -229,7 +227,7 @@ export default function SeoServices() {
                 </svg>
               </i>
               <span className="sg-cap">Next</span>
-              <small>5 / {GLASS_SERVICES.length + 1}</small>
+              <small>5 / {GLASS_SERVICES.length}</small>
             </Link>
           </aside>
 
@@ -239,7 +237,7 @@ export default function SeoServices() {
           >
             <div className="sg-t">
               <h1 style={{ margin: 0, font: 'inherit' }}>
-                <b>SEO Services in Dubai</b>
+                <b>SEO Agency in Dubai</b>
               </h1>
               <span className="sg-cap">Service 05</span>
             </div>
@@ -248,11 +246,11 @@ export default function SeoServices() {
 
             <img
               className="sg-fig-photo"
-              src={service07}
-              alt="Digital search strategy and SEO analytics showcase in Dubai by The Ad Company"
+              src={pSeoAgency}
+              alt="SEO analytics and Google rankings report by The Ad Company Dubai"
               loading="eager"
               fetchPriority="high"
-              style={{ objectPosition: '50% 35%' }}
+              style={{ objectPosition: '50% 50%' }}
             />
 
             <span className="sg-orb sg-o1" aria-hidden="true" />

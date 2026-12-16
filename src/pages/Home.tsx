@@ -129,8 +129,8 @@ export default function Home() {
   return (
     <div className="w-full overflow-x-hidden">
       <SeoHead
-        title="Creative Agency in Dubai | The Ad Company"
-        description="The Ad Company is a Dubai creative agency producing brand films, photography and AI video campaigns. Explore our work or talk to us about managing your social media."
+        title="Creative & Digital Marketing Agency Dubai | The Ad Company"
+        description="Creative and digital marketing agency in Dubai. We produce brand films, photography and AI video, and run social media and SEO for UAE brands."
         path="/"
       />
       {/* ================= HERO BANNER ================= */}
@@ -164,8 +164,8 @@ export default function Home() {
                 Ignited,
               </p>
 
-              <h1 className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12.5px] lg:text-[0.95rem] font-normal tracking-[0.26em] sm:tracking-[0.45em] lg:tracking-[0.64em] text-[#2A2A2A] uppercase">
-                Creative Agency in Dubai
+              <h1 className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12.5px] lg:text-[0.95rem] font-normal tracking-[0.22em] sm:tracking-[0.34em] lg:tracking-[0.42em] text-[#2A2A2A] uppercase">
+                Creative &amp; Digital Marketing Agency in Dubai
               </h1>
 
               <div className="mt-8 sm:mt-10 lg:mt-[3.8rem] flex flex-wrap items-center gap-3.5 sm:gap-6 lg:gap-[2.15rem]">
