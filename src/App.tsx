@@ -3,7 +3,6 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import InteractiveCursor from './components/InteractiveCursor';
 import Home from './pages/Home';
 
 const Agency = lazy(() => import('./pages/Agency'));
@@ -23,7 +22,6 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <InteractiveCursor />
       <div className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">

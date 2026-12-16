@@ -70,7 +70,7 @@ export default function Agency() {
           <Reveal delay={80}>
             <img
               src={agencyPlayfull}
-              alt="Playfull — Creative illustration by The Ad Company"
+              alt="Playful — Creative illustration by The Ad Company"
               loading="lazy"
               decoding="async"
               className="block w-full h-auto object-cover"
@@ -116,7 +116,7 @@ export default function Agency() {
           <Reveal delay={80}>
             <img
               src={agencyDesign}
-              alt="Design — Studio workspace illustration by The Ad Company"
+              alt="Creative studio workspace illustration in Dubai by The Ad Company"
               loading="lazy"
               decoding="async"
               className="block w-full h-auto object-cover"

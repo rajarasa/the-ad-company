@@ -18,8 +18,23 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
   const { slug } = useParams<{ slug: string }>();
   const service = getServiceBySlug(forcedSlug ?? slug);
   const currentIndex = GLASS_SERVICES.findIndex((s) => s.slug === service.slug);
-  const nextService =
-    GLASS_SERVICES[(currentIndex + 1) % GLASS_SERVICES.length];
+  const isLastStudioService = currentIndex === GLASS_SERVICES.length - 1;
+  const totalServicesCount = GLASS_SERVICES.length + 1; // Includes /services/seo as Service 05
+  const nextServiceCard = isLastStudioService
+    ? {
+        slug: 'seo',
+        name: 'SEO',
+        fullName: 'SEO Services in Dubai',
+        img: GLASS_SERVICES[0].img,
+        alt: 'SEO Services in Dubai — Technical audits, keyword research and on-page optimisation by The Ad Company',
+      }
+    : {
+        slug: GLASS_SERVICES[currentIndex + 1].slug,
+        name: GLASS_SERVICES[currentIndex + 1].name,
+        fullName: GLASS_SERVICES[currentIndex + 1].fullName,
+        img: GLASS_SERVICES[currentIndex + 1].img,
+        alt: GLASS_SERVICES[currentIndex + 1].heroAlt,
+      };
 
   const [lightboxItem, setLightboxItem] = useState<ServiceWorkItem | null>(
     null
@@ -293,7 +308,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               </Link>
               <Link
                 className="sg-rnd"
-                to="/#services"
+                to="/services"
                 aria-label="All services"
               >
                 <svg viewBox="0 0 24 24">
@@ -309,17 +324,17 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
           <aside className="sg-side">
             <Link
               className="sg-sc"
-              to={`/services/${nextService.slug}`}
+              to={`/services/${nextServiceCard.slug}`}
               style={{ backgroundImage: `url(${desertBg})` }}
             >
               <span className="sg-t">
-                <b>{nextService.name.toUpperCase()}</b>
+                <b>{nextServiceCard.name.toUpperCase()}</b>
                 <span className="sg-cap">Next service</span>
               </span>
               <img
                 className="sg-full"
-                src={nextService.img}
-                alt={nextService.fullName}
+                src={nextServiceCard.img}
+                alt={nextServiceCard.alt}
                 loading="lazy"
                 decoding="async"
               />
@@ -331,7 +346,10 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               </span>
             </Link>
 
-            <Link className="sg-next" to={`/services/${nextService.slug}`}>
+            <Link
+              className="sg-next"
+              to={`/services/${nextServiceCard.slug}`}
+            >
               <i>
                 <svg viewBox="0 0 24 24">
                   <path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5" />
@@ -339,7 +357,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               </i>
               <span className="sg-cap">Next</span>
               <small>
-                {currentIndex + 1} / {GLASS_SERVICES.length}
+                {currentIndex + 1} / {totalServicesCount}
               </small>
             </Link>
           </aside>
@@ -360,7 +378,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
             <img
               className="sg-fig-photo"
               src={service.img}
-              alt={`${service.fullName} by THE AD COMPANY.`}
+              alt={service.heroAlt}
               loading="eager"
               fetchPriority="high"
               style={{ objectPosition: service.fp }}
@@ -435,9 +453,9 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
                 <div className="sg-steps sg-steps-3">
                   {sec.highlights.map((item) => (
                     <div key={item.label} className="sg-step">
-                      <p className="font-bold text-[#161514] text-[0.95rem] mb-1.5">
+                      <h3 className="font-bold text-[#161514] text-[0.95rem] mb-1.5">
                         {item.label}
-                      </p>
+                      </h3>
                       <p>{item.detail}</p>
                     </div>
                   ))}
@@ -500,47 +518,63 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
           >
-            {displayItems.map((item, idx) => (
-              <button
-                key={`${service.slug}-work-${idx}`}
-                type="button"
-                onClick={() => {
-                  if (dragStateRef.current.dragged) return;
-                  setLightboxItem(item);
-                }}
-                aria-label={
-                  item.type === 'video'
-                    ? `Play ${item.alt}`
-                    : `Zoom ${item.alt}`
-                }
-              >
-                {item.type === 'video' ? (
-                  <>
-                    <video
+            {displayItems.map((item, idx) => {
+              const isClone =
+                isSwiper &&
+                (idx < baseItems.length || idx >= baseItems.length * 2);
+
+              return (
+                <button
+                  key={`${service.slug}-work-${idx}`}
+                  type="button"
+                  tabIndex={isClone ? -1 : undefined}
+                  aria-hidden={isClone ? 'true' : undefined}
+                  onClick={() => {
+                    if (dragStateRef.current.dragged) return;
+                    setLightboxItem(item);
+                  }}
+                  aria-label={
+                    isClone
+                      ? undefined
+                      : item.type === 'video'
+                        ? `Play ${item.alt}`
+                        : `Zoom ${item.alt}`
+                  }
+                >
+                  {item.type === 'video' ? (
+                    <>
+                      <video
+                        src={item.src}
+                        poster={item.poster}
+                        muted
+                        loop
+                        playsInline
+                        autoPlay
+                        preload="metadata"
+                      />
+                      <span className="sg-video-badge" aria-hidden="true">
+                        <Play className="h-3 w-3 fill-white" />
+                        Reel
+                      </span>
+                    </>
+                  ) : (
+                    <img
                       src={item.src}
-                      poster={item.poster}
-                      muted
-                      loop
-                      playsInline
-                      autoPlay
-                      preload="metadata"
+                      alt={isClone ? '' : item.alt}
+                      loading="lazy"
+                      decoding="async"
                     />
-                    <span className="sg-video-badge" aria-hidden="true">
-                      <Play className="h-3 w-3 fill-white" />
-                      Reel
-                    </span>
-                  </>
-                ) : (
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-                <h3 className="sg-work-title">{item.title}</h3>
-              </button>
-            ))}
+                  )}
+                  {isClone ? (
+                    <div className="sg-work-title" aria-hidden="true">
+                      {item.title}
+                    </div>
+                  ) : (
+                    <h3 className="sg-work-title">{item.title}</h3>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </section>
 
@@ -610,8 +644,8 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
 
           <Link
             className="sg-arrow"
-            to={`/services/${nextService.slug}`}
-            aria-label={`Next service: ${nextService.fullName}`}
+            to={`/services/${nextServiceCard.slug}`}
+            aria-label={`Next service: ${nextServiceCard.fullName}`}
           >
             <svg viewBox="0 0 32 32">
               <path d="M9 23L23 9M11 9h12v12" />

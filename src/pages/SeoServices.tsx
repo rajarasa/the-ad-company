@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import { GLASS_SERVICES, desertBg } from '../data/servicesGlass';
+import service07 from '../assets/service-07.webp';
 import '../styles/services-glass.css';
 
 const SEO_SECTIONS = [
   {
+    id: undefined,
     heading: 'What Our SEO Service Includes',
     intro:
       'Practical search engine optimisation built around clean code, search intent in the UAE, and measurable organic growth.',
@@ -28,6 +30,7 @@ const SEO_SECTIONS = [
     ],
   },
   {
+    id: 'work',
     heading: 'How We Approach Your Website',
     intro:
       'Every engagement starts with a diagnostic audit before prioritising high-impact fixes that move rankings without disrupting your brand.',
@@ -46,6 +49,7 @@ const SEO_SECTIONS = [
     ],
   },
   {
+    id: undefined,
     heading: 'How We Measure SEO Performance',
     intro:
       'We focus on metrics tied directly to commercial growth rather than vanity impressions.',
@@ -71,11 +75,13 @@ const SEO_SECTIONS = [
 ];
 
 export default function SeoServices() {
+  const firstService = GLASS_SERVICES[0];
+
   return (
     <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-hidden">
       <SeoHead
         title="SEO Services in Dubai | The Ad Company"
-        description="Technical SEO audits, keyword research, on-page optimisation and performance reporting in Dubai. Grow your Google Search visibility, organic traffic and enquiries."
+        description="Grow organic traffic and enquiries with SEO from our Dubai team. Technical audits, keyword research and on-page fixes, with clear monthly reporting."
         path="/services/seo"
       />
 
@@ -137,39 +143,152 @@ export default function SeoServices() {
           </Link>
         </nav>
 
-        {/* Hero Glass Panel */}
-        <section className="sg-glass sg-panel">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <div>
-              <p className="sg-cap mb-2 text-[#161514]/70">
-                THE AD CO. · DUBAI, UAE · SERVICE 05
-              </p>
-              <h1
-                style={{
-                  fontFamily: "'Antonio', sans-serif",
-                  fontWeight: 700,
-                  fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)',
-                  lineHeight: 0.98,
-                  textTransform: 'uppercase',
-                  color: 'var(--ink)',
-                  margin: 0,
-                }}
-              >
-                SEO Services in Dubai
-              </h1>
-              <p className="sg-intro">
-                Search engine optimisation engineered for brands that want
-                qualified traffic, higher Google Search rankings across the
-                UAE, and consistent organic enquiries.
-              </p>
+        {/* Main Glass Hero Panel (matches 01–04 structure + Next 5/5 loop to Videography) */}
+        <section className="sg-glass sg-main">
+          <div className="sg-head">
+            <div className="sg-mini">
+              THE AD CO<b>.</b>
             </div>
 
-            <div className="sg-acts shrink-0">
-              <Link className="sg-pill sg-dark" to="/#request-quote">
-                Discuss your website
+            <span className="sg-num" aria-hidden="true">
+              <span>05</span>
+            </span>
+
+            <div className="sg-specs sg-cap">
+              <div>
+                <div>SEO Services</div>
+                <div>By The Ad Co. studio</div>
+                <div>Dubai, UAE</div>
+                <div className="sg-gap" />
+                <div>Includes</div>
+                <div>Technical SEO audits</div>
+                <div>Keyword research</div>
+                <div>On-page optimisation</div>
+              </div>
+              <div className="sg-c2">
+                <div>Focus:</div>
+                <div>Google Search · Maps</div>
+                <div>Speed · Structure</div>
+                <div className="sg-gap" />
+                <div>Delivery:</div>
+                <div>Monthly SEO reports</div>
+              </div>
+            </div>
+
+            <div className="sg-acts">
+              <Link className="sg-pill" to="/#request-quote">
+                Get a quote
               </Link>
-              <Link className="sg-pill" to="/services">
-                All services
+              <Link
+                className="sg-rnd"
+                to="/services"
+                aria-label="All services"
+              >
+                <svg viewBox="0 0 24 24">
+                  <circle cx="8" cy="8" r="1.4" />
+                  <circle cx="16" cy="8" r="1.4" />
+                  <circle cx="8" cy="16" r="1.4" />
+                  <circle cx="16" cy="16" r="1.4" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+
+          <aside className="sg-side">
+            <Link
+              className="sg-sc"
+              to={`/services/${firstService.slug}`}
+              style={{ backgroundImage: `url(${desertBg})` }}
+            >
+              <span className="sg-t">
+                <b>{firstService.name.toUpperCase()}</b>
+                <span className="sg-cap">Next service</span>
+              </span>
+              <img
+                className="sg-full"
+                src={firstService.img}
+                alt={firstService.heroAlt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="sg-rnd" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6" />
+                  <path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5" />
+                </svg>
+              </span>
+            </Link>
+
+            <Link
+              className="sg-next"
+              to={`/services/${firstService.slug}`}
+            >
+              <i>
+                <svg viewBox="0 0 24 24">
+                  <path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5" />
+                </svg>
+              </i>
+              <span className="sg-cap">Next</span>
+              <small>5 / {GLASS_SERVICES.length + 1}</small>
+            </Link>
+          </aside>
+
+          <div
+            className="sg-hero"
+            style={{ backgroundImage: `url(${desertBg})` }}
+          >
+            <div className="sg-t">
+              <h1 style={{ margin: 0, font: 'inherit' }}>
+                <b>SEO Services in Dubai</b>
+              </h1>
+              <span className="sg-cap">Service 05</span>
+            </div>
+
+            <div className="sg-bubble" />
+
+            <img
+              className="sg-fig-photo"
+              src={service07}
+              alt="Digital search strategy and SEO analytics showcase in Dubai by The Ad Company"
+              loading="eager"
+              fetchPriority="high"
+              style={{ objectPosition: '50% 35%' }}
+            />
+
+            <span className="sg-orb sg-o1" aria-hidden="true" />
+            <span className="sg-orb sg-o2" aria-hidden="true" />
+            <span className="sg-orb sg-o3" aria-hidden="true" />
+            <span className="sg-orb sg-o4" aria-hidden="true" />
+
+            <div className="sg-chip">
+              <span>
+                <b>Search growth</b>
+                <small>Audits · rankings</small>
+              </span>
+              <i />
+            </div>
+
+            <div className="sg-acts">
+              <a
+                className="sg-pill"
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document
+                    .getElementById('work')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                See our work
+              </a>
+              <Link
+                className="sg-rnd"
+                to="/#request-quote"
+                aria-label="Get a quote"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
               </Link>
             </div>
           </div>
@@ -180,7 +299,11 @@ export default function SeoServices() {
           const colsClass =
             sec.columns === 2 ? 'sg-steps sg-steps-2' : 'sg-steps sg-steps-3';
           return (
-            <section key={sec.heading} className="sg-glass sg-panel">
+            <section
+              key={sec.heading}
+              id={sec.id}
+              className="sg-glass sg-panel scroll-mt-24"
+            >
               <h2>{sec.heading}</h2>
               <p className="sg-intro">{sec.intro}</p>
               <div className={colsClass}>
@@ -212,6 +335,55 @@ export default function SeoServices() {
             </Link>
           </div>
         </section>
+
+        {/* Bottom Glass Bar */}
+        <div className="sg-glass sg-bar">
+          <Link className="sg-thumb" to={`/services/${firstService.slug}`}>
+            <img
+              src={firstService.footerCard.thumb}
+              alt={firstService.footerCard.thumbAlt}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="sg-rnd" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="6" />
+                <path d="M20 20l-4.5-4.5" />
+              </svg>
+            </span>
+          </Link>
+
+          <div className="sg-big">
+            {firstService.footerCard.prefix}
+            <span>{firstService.footerCard.highlight}</span>
+            <br />
+            {firstService.footerCard.subtitle}
+          </div>
+
+          <div className="sg-cap">
+            {firstService.footerCard.metaLeft[0]}
+            <br />
+            {firstService.footerCard.metaLeft[1]}
+            <br />
+            {firstService.footerCard.metaLeft[2]}
+          </div>
+
+          <div className="sg-cap">
+            {firstService.footerCard.metaRight[0]}
+            <br />
+            {firstService.footerCard.metaRight[1]}
+          </div>
+
+          <Link
+            className="sg-arrow"
+            to={`/services/${firstService.slug}`}
+            aria-label={`Next service: ${firstService.fullName}`}
+          >
+            <svg viewBox="0 0 32 32">
+              <path d="M9 23L23 9M11 9h12v12" />
+            </svg>
+          </Link>
+        </div>
       </div>
     </div>
   );

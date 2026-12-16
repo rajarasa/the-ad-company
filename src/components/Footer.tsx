@@ -78,7 +78,7 @@ export default function Footer() {
             </div>
 
             <p className="hidden lg:block mt-[3.5rem] text-[1.08rem] font-light text-white/90">
-              Theadcompany@ {new Date().getFullYear()}
+              © {new Date().getFullYear()} The Ad Company. All rights reserved.
             </p>
           </div>
 
@@ -164,7 +164,9 @@ export default function Footer() {
             <div className="inline-flex items-start gap-3 lg:gap-[0.75rem] text-[15px] lg:text-[1.06rem] font-light text-[#D4D4D4] leading-relaxed">
               <MapPin className="h-5 w-5 lg:h-[1.25rem] lg:w-[1.25rem] shrink-0 text-[#F37021] mt-1" />
               <div>
-                <p className="text-white">Theadcompany, Dubai South, UAE</p>
+                <p className="text-white">
+                  The Ad Company, Dubai South, Dubai, UAE
+                </p>
               </div>
             </div>
           </div>
@@ -172,7 +174,7 @@ export default function Footer() {
 
         {/* Mobile & Tablet Copyright (Last Position) */}
         <p className="lg:hidden mt-10 pt-6 border-t border-white/10 text-[15px] font-light text-white/90">
-          Theadcompany@ {new Date().getFullYear()}
+          © {new Date().getFullYear()} The Ad Company. All rights reserved.
         </p>
       </div>
     </footer>

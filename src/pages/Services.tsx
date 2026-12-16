@@ -15,8 +15,8 @@ export default function Services() {
   return (
     <div className="paper-grain-section w-full overflow-hidden">
       <SeoHead
-        title="Creative Production & Social Media Services in Dubai | The Ad Company"
-        description="Explore four ways to work with our Dubai team. Compare video production, commercial photography, AI video creation and monthly social media management."
+        title="Creative & Social Media Services in Dubai | The Ad Company"
+        description="Explore five ways to work with our Dubai team: video production, commercial photography, AI video, social media management and SEO."
         path="/services"
       />
 
@@ -45,7 +45,7 @@ export default function Services() {
             </h1>
 
             <p className="mt-6 sm:mt-8 lg:mt-[2rem] text-[15.5px] sm:text-[17px] lg:text-[1.15rem] font-semibold text-[#111111] leading-snug">
-              We don’t just design we create with heart to connect with your
+              We don’t just design, we create with heart to connect with your
               audience.
             </p>
 

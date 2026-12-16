@@ -55,6 +55,7 @@ export interface GlassServiceItem {
   name: string;
   fullName: string;
   heroTitle: string;
+  heroAlt: string;
   slug: string;
   fp: string;
   img: string;
@@ -88,6 +89,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     name: 'Videography',
     fullName: 'Videography',
     heroTitle: 'Video Production in Dubai',
+    heroAlt: 'Video production crew and camera setup in Dubai by The Ad Company',
     slug: 'videography',
     fp: '50% 24%',
     img: pVideography,
@@ -171,17 +173,17 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         src: videoDodge,
         title: 'Dodge — Desert Shoot Campaign',
-        alt: 'Dodge Desert Shoot video production by THE AD COMPANY.',
+        alt: 'Dodge SUV desert video shoot in Dubai by The Ad Company',
       },
       {
         src: video2,
         title: 'Dubai Automotive Commercial',
-        alt: 'Automotive commercial video production by THE AD COMPANY.',
+        alt: 'Automotive commercial filming frame in Dubai by The Ad Company',
       },
       {
         src: video4,
         title: 'Brand Story Film Production',
-        alt: 'Brand commercial film project by THE AD COMPANY.',
+        alt: 'Brand commercial film production scene in Dubai by The Ad Company',
       },
     ],
     ctaSection: {
@@ -192,7 +194,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     },
     footerCard: {
       thumb: videoDodge,
-      thumbAlt: 'Dodge project',
+      thumbAlt: 'Dodge SUV desert commercial shoot in Dubai by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'DODGE',
       subtitle: 'DESERT SHOOT ↗',
@@ -205,6 +207,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     name: 'Photography',
     fullName: 'Photography',
     heroTitle: 'Commercial Photography in Dubai',
+    heroAlt: 'Commercial studio portrait photography lighting in Dubai by The Ad Company',
     slug: 'photography',
     fp: '50% 18%',
     img: pPhotography,
@@ -275,7 +278,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         heading: 'Retouching and Image Delivery',
         intro:
-          'Selected selects undergo careful colour grading, skin and surface retouching, and multi-ratio exporting—giving you print-ready high-resolution files alongside lightweight web and social sets.',
+          'Selected images undergo careful colour grading, skin and surface retouching, and multi-ratio exporting—giving you print-ready high-resolution files alongside lightweight web and social sets.',
       },
     ],
     workHeading: 'Selected Photography Work',
@@ -283,22 +286,22 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         src: btsStudio,
         title: 'Dubai Studio BTS Campaign',
-        alt: 'Dubai studio behind-the-scenes photography by THE AD COMPANY.',
+        alt: 'Behind-the-scenes studio photography setup in Dubai by The Ad Company',
       },
       {
         src: portraitBroom,
         title: 'Halloween Studio Portrait Series',
-        alt: 'Halloween studio portrait photography by THE AD COMPANY.',
+        alt: 'Themed Halloween studio portrait photography in Dubai by The Ad Company',
       },
       {
         src: portraitDark,
         title: 'Dark Editorial Portrait Shoot',
-        alt: 'Dark editorial portrait photography by THE AD COMPANY.',
+        alt: 'Moody dark editorial fashion portrait shot in Dubai by The Ad Company',
       },
     ],
     footerCard: {
       thumb: portraitWitch,
-      thumbAlt: 'Halloween project',
+      thumbAlt: 'Themed Halloween studio portrait set in Dubai by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'HALLOWEEN',
       subtitle: 'PORTRAIT SET ↗',
@@ -311,6 +314,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     name: 'AI Video',
     fullName: 'AI Video Creation',
     heroTitle: 'AI Video Production in Dubai',
+    heroAlt: 'AI generated futuristic visual scene created in Dubai by The Ad Company',
     slug: 'ai-video-creation',
     fp: '40% 28%',
     img: pAiVideo,
@@ -389,17 +393,17 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         src: aiChameleon2,
         title: 'Chameleon Studio Concept',
-        alt: 'Chameleon AI video creation project by THE AD COMPANY.',
+        alt: 'AI generated colourful chameleon studio campaign frame by The Ad Company Dubai',
       },
       {
         src: video5,
         title: 'Animals at Work — Office Series',
-        alt: 'Animals at Work AI office series by THE AD COMPANY.',
+        alt: 'Animals at Work AI office video series frame by The Ad Company Dubai',
       },
       {
         src: video6,
         title: 'Animals at Work — Character Campaign',
-        alt: 'Animals at Work character campaign by THE AD COMPANY.',
+        alt: 'Animals at Work bespoke AI character ad visual by The Ad Company Dubai',
       },
     ],
     ctaSection: {
@@ -410,7 +414,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     },
     footerCard: {
       thumb: aiMonkey,
-      thumbAlt: 'AI project',
+      thumbAlt: 'Animals at Work AI monkey character campaign by The Ad Company Dubai',
       prefix: 'NEW · ',
       highlight: 'AI',
       subtitle: 'CHARACTER SET ↗',
@@ -423,6 +427,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     name: 'Social Media',
     fullName: 'Social Media Management',
     heroTitle: 'Social Media Marketing in Dubai',
+    heroAlt: 'Social media campaign production and strategy studio in Dubai by The Ad Company',
     slug: 'social-media-management',
     fp: '50% 22%',
     img: pSocialMedia,
@@ -445,7 +450,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       'Delivery:',
       'Monthly, approved by you',
     ],
-    metaTitle: 'Social Media Management in Dubai | The Ad Company',
+    metaTitle: 'Social Media Marketing in Dubai | The Ad Company',
     metaDescription:
       'Get a monthly content calendar for Instagram, TikTok, LinkedIn and Facebook. Our Dubai team creates posts and Reels, publishes content, handles replies and reports on results.',
     sections: [
@@ -536,37 +541,37 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         src: socialEpBeyond,
         title: 'EP Packaging — Beyond The Package',
-        alt: 'EP Packaging — Beyond The Package by THE AD COMPANY.',
+        alt: 'EP Packaging Beyond The Package social media poster by The Ad Company Dubai',
       },
       {
         src: socialEpProtects,
         title: 'EP Packaging — Packaging That Protects',
-        alt: 'EP Packaging — Packaging That Protects by THE AD COMPANY.',
+        alt: 'EP Packaging Packaging That Protects campaign visual by The Ad Company Dubai',
       },
       {
         src: socialOpacDuo,
         title: 'OPAC Eyewear — Visible By Choice',
-        alt: 'OPAC Eyewear — Visible By Choice duo campaign by THE AD COMPANY.',
+        alt: 'OPAC Eyewear Visible By Choice duo eyewear campaign by The Ad Company Dubai',
       },
       {
         src: socialOpacSpider,
         title: 'OPAC Eyewear — Collection 001',
-        alt: 'OPAC Eyewear — Collection 001 editorial by THE AD COMPANY.',
+        alt: 'OPAC Eyewear Collection 001 editorial social visual by The Ad Company Dubai',
       },
       {
         src: socialOpacMen,
         title: 'OPAC Eyewear — Men Portrait Campaign',
-        alt: 'OPAC Eyewear — Men portrait campaign by THE AD COMPANY.',
+        alt: 'OPAC Eyewear men sunglasses campaign visual by The Ad Company Dubai',
       },
       {
         src: socialOpacWoman,
         title: 'OPAC Eyewear — SS26 Limited',
-        alt: 'OPAC Eyewear — SS26 Limited campaign by THE AD COMPANY.',
+        alt: 'OPAC Eyewear SS26 Limited social media visual by The Ad Company Dubai',
       },
     ],
     footerCard: {
       thumb: socialEpPerformance,
-      thumbAlt: 'EP Packaging project',
+      thumbAlt: 'EP Packaging Built For Performance social media campaign by The Ad Company Dubai',
       prefix: 'NEW · ',
       highlight: 'EP',
       subtitle: 'SOCIAL SET ↗',

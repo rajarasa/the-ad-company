@@ -149,7 +149,7 @@ export default function Home() {
           {/* Floating Drone with pronounced up-to-down hover */}
           <img
             src={heroDrone}
-            alt="Creative Drone"
+            alt="Creative camera drone hovering in hero scene for The Ad Company Dubai"
             loading="eager"
             fetchPriority="high"
             className="animate-drone-float pointer-events-none select-none block absolute top-[5%] right-[4%] sm:right-auto sm:top-[6%] lg:top-[6.5%] sm:left-[44%] md:left-[40%] lg:left-[33%] w-[112px] sm:w-[160px] md:w-[215px] lg:w-[22.5rem] z-10 drop-shadow-[0_18px_28px_rgba(0,0,0,0.22)]"
@@ -212,7 +212,7 @@ export default function Home() {
             >
               <img
                 src={aboutSculpture}
-                alt="Handpicked Heart-Powered Sculpture"
+                alt="Handcrafted origami paper sculpture representing The Ad Company Dubai"
                 loading="lazy"
                 decoding="async"
                 className="w-[78%] sm:w-[60%] md:w-[50%] lg:w-[44rem] max-w-full h-auto object-contain drop-shadow-[0_24px_50px_rgba(0,0,0,0.6)]"
@@ -239,8 +239,8 @@ export default function Home() {
                 We are a young and vibrant creative marketing agency based in
                 Dubai. Driven by passion and powered by innovation, we bring
                 bold ideas to life through cutting-edge content creation,
-                AI-generated visuals, immersive gaming experiences, sleek web
-                design, and high-impact video production.
+                AI-generated visuals, social media management, SEO and
+                high-impact video production.
               </p>
             </Reveal>
           </div>
@@ -265,28 +265,43 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={140}>
-            <div className="mt-8 lg:mt-[2.25rem] grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-[1.25rem]">
+            <div className="mt-8 lg:mt-[2.25rem] grid grid-cols-1 md:grid-cols-6 gap-4 lg:gap-[1.25rem]">
               {[
                 {
                   title: 'Social Media Marketing',
                   desc: 'Monthly content calendars, Reels, community management and paid social across Instagram, TikTok, LinkedIn and Facebook.',
                   to: '/services/social-media-management',
+                  span: 'md:col-span-2',
                 },
                 {
                   title: 'Video Production',
                   desc: 'Brand films, commercial shoots, Reels and event highlights handled from script to colour grade in Dubai.',
                   to: '/services/videography',
+                  span: 'md:col-span-2',
                 },
                 {
                   title: 'SEO Services',
                   desc: 'Technical audits, keyword strategy and on-page optimisation built to grow organic search traffic and enquiries.',
                   to: '/services/seo',
+                  span: 'md:col-span-2',
+                },
+                {
+                  title: 'Commercial Photography',
+                  desc: 'Studio and location photography in Dubai for products, portraits and fashion campaigns with full retouching.',
+                  to: '/services/photography',
+                  span: 'md:col-span-3',
+                },
+                {
+                  title: 'AI Video Production',
+                  desc: 'Original AI video ads, brand characters and imaginative worlds crafted from script to final edit.',
+                  to: '/services/ai-video-creation',
+                  span: 'md:col-span-3',
                 },
               ].map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group flex flex-col justify-between rounded-[16px] lg:rounded-[1.125rem] border border-white/12 bg-white/[0.04] p-5 lg:p-[1.5rem] hover:border-[#F37021]/70 hover:bg-white/[0.07] transition-all"
+                  className={`${item.span} group flex flex-col justify-between rounded-[16px] lg:rounded-[1.125rem] border border-white/12 bg-white/[0.04] p-5 lg:p-[1.5rem] hover:border-[#F37021]/70 hover:bg-white/[0.07] transition-all`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -547,7 +562,7 @@ export default function Home() {
                     <li className="flex items-start gap-3.5 lg:gap-[0.95rem]">
                       <Globe className="h-5 w-5 lg:h-[1.3rem] lg:w-[1.3rem] shrink-0 mt-0.5 text-white" />
                       <span className="leading-snug">
-                        Theadcompany, Dubai South, UAE
+                        The Ad Company, Dubai South, Dubai, UAE
                       </span>
                     </li>
 
