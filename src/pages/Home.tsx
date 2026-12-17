@@ -20,16 +20,22 @@ import heroDrone from '../assets/hero-drone.webp';
 import aboutSculpture from '../assets/about-sculpture.webp';
 import darkWaveBg from '../assets/dark-wave-bg.webp';
 
-import work01 from '../assets/workfolio/work-01.webp';
-import work02 from '../assets/workfolio/work-02.webp';
-import work03 from '../assets/workfolio/work-03.webp';
+import work01 from '../assets/workfolio/work-01.png';
+import work02 from '../assets/workfolio/work-02.png';
+import work03 from '../assets/workfolio/work-03.png';
 import work04 from '../assets/workfolio/work-04.webp';
+import work05 from '../assets/workfolio/work-05.webp';
+import work06 from '../assets/workfolio/work-06.webp';
+import work07 from '../assets/workfolio/work-07.webp';
 
 const WORKFOLIO_SLIDES = [
-  { src: work01, title: 'Pet Shop — Wash & Groom Branding' },
-  { src: work02, title: 'Green — Farm Fresh Groceries' },
-  { src: work03, title: 'Gaming — Character & Campaign Art' },
-  { src: work04, title: 'Bourné — Packaging & Brand Identity' },
+  { src: work01, title: 'Petale Boutique — Boutique Branding & Visual Identity' },
+  { src: work02, title: 'Car — Automotive Branding & Graphic Design' },
+  { src: work03, title: 'Medical — Healthcare Branding & Graphic Design' },
+  { src: work04, title: 'Pet Shop — Wash & Groom Branding' },
+  { src: work05, title: 'Green — Farm Fresh Groceries' },
+  { src: work06, title: 'Gaming — Character & Campaign Art' },
+  { src: work07, title: 'Bourné — Packaging & Brand Identity' }
 ];
 
 const SECTION_TITLE =
