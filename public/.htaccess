@@ -4,7 +4,11 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
-  # Keep PHP endpoints, SEO files, and root index.html untouched
+  # Stop internal rewrite looping once routed to prerender/, PHP, or index.html
+  RewriteCond %{ENV:REDIRECT_STATUS} 200
+  RewriteRule ^ - [L]
+
+  RewriteRule ^prerender/ - [L]
   RewriteRule ^contact\.php$ - [L]
   RewriteRule ^robots\.txt$ - [L]
   RewriteRule ^sitemap\.xml$ - [L]
@@ -15,13 +19,13 @@ DirectorySlash Off
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
   # Serve pre-rendered static HTML files cleanly without physical route folders
-  RewriteRule ^agency$ _routes/agency.html [L]
-  RewriteRule ^services$ _routes/services.html [L]
-  RewriteRule ^services/videography$ _routes/services/videography.html [L]
-  RewriteRule ^services/photography$ _routes/services/photography.html [L]
-  RewriteRule ^services/ai-video-creation$ _routes/services/ai-video-creation.html [L]
-  RewriteRule ^services/social-media-management$ _routes/services/social-media-management.html [L]
-  RewriteRule ^services/seo$ _routes/services/seo.html [L]
+  RewriteRule ^agency$ prerender/agency.html [L]
+  RewriteRule ^services$ prerender/services.html [L]
+  RewriteRule ^services/videography$ prerender/services-videography.html [L]
+  RewriteRule ^services/photography$ prerender/services-photography.html [L]
+  RewriteRule ^services/ai-video-creation$ prerender/services-ai-video-creation.html [L]
+  RewriteRule ^services/social-media-management$ prerender/services-social-media-management.html [L]
+  RewriteRule ^services/seo$ prerender/services-seo.html [L]
 
   # Serve existing assets directly
   RewriteCond %{REQUEST_FILENAME} !-f

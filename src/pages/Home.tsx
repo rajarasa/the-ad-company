@@ -161,15 +161,15 @@ export default function Home() {
           />
 
           {/* Hero Copy & CTA */}
-          <div className="relative z-20 mx-auto w-full lg:max-w-[74rem] px-6 sm:px-10 lg:px-0 pt-14 pb-16 sm:py-20 lg:py-0">
-            <div className="animate-hero-fade max-w-[540px] lg:max-w-[42rem]">
+          <div className="relative z-20 mx-auto w-full lg:max-w-[74rem] px-6 sm:px-10 lg:px-8 xl:px-0 pt-14 pb-16 sm:py-20 lg:py-0">
+            <div className="animate-hero-fade max-w-[320px] sm:max-w-[430px] md:max-w-[450px] lg:max-w-[29.3rem]">
               <p className="font-display font-extrabold text-[#000000] text-[44px] sm:text-[62px] md:text-[72px] lg:text-[6.25rem] leading-[0.98] tracking-[-0.03em]">
                 Curiosity
                 <br />
                 Ignited,
               </p>
 
-              <h1 className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12.5px] lg:text-[0.95rem] font-normal tracking-[0.22em] sm:tracking-[0.34em] lg:tracking-[0.42em] text-[#2A2A2A] uppercase">
+              <h1 className="mt-5 sm:mt-6 lg:mt-[1.85rem] text-[11px] sm:text-[12px] lg:text-[0.88rem] leading-[1.65] font-normal tracking-[0.14em] sm:tracking-[0.2em] lg:tracking-[0.22em] text-[#2A2A2A] uppercase">
                 Creative &amp; Digital Marketing Agency in Dubai
               </h1>
 
@@ -361,11 +361,10 @@ export default function Home() {
                       alt={slide.title}
                       loading="lazy"
                       decoding="async"
-                      className={`col-start-1 row-start-1 w-full h-auto object-contain transition-opacity duration-700 ${
-                        idx === activeSlide
-                          ? 'opacity-100 pointer-events-auto'
-                          : 'opacity-0 pointer-events-none'
-                      }`}
+                      className={`col-start-1 row-start-1 w-full h-auto object-contain transition-opacity duration-700 ${idx === activeSlide
+                        ? 'opacity-100 pointer-events-auto'
+                        : 'opacity-0 pointer-events-none'
+                        }`}
                     />
                   ))}
                 </div>
@@ -406,11 +405,10 @@ export default function Home() {
                       type="button"
                       onClick={() => setActiveSlide(idx)}
                       aria-label={`Show ${slide.title}`}
-                      className={`h-2 lg:h-[0.5rem] rounded-full transition-all duration-300 ${
-                        idx === activeSlide
-                          ? 'w-6 lg:w-[1.5rem] bg-[#F37021]'
-                          : 'w-2 lg:w-[0.5rem] bg-white/60 hover:bg-white'
-                      }`}
+                      className={`h-2 lg:h-[0.5rem] rounded-full transition-all duration-300 ${idx === activeSlide
+                        ? 'w-6 lg:w-[1.5rem] bg-[#F37021]'
+                        : 'w-2 lg:w-[0.5rem] bg-white/60 hover:bg-white'
+                        }`}
                     />
                   ))}
                 </div>
@@ -424,11 +422,10 @@ export default function Home() {
                     type="button"
                     onClick={() => setActiveSlide(idx)}
                     aria-label={`Show ${slide.title}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      idx === activeSlide
-                        ? 'w-6 bg-[#F37021]'
-                        : 'w-2 bg-white/40 hover:bg-white/70'
-                    }`}
+                    className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlide
+                      ? 'w-6 bg-[#F37021]'
+                      : 'w-2 bg-white/40 hover:bg-white/70'
+                      }`}
                   />
                 ))}
               </div>

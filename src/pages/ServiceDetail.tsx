@@ -203,45 +203,14 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
       />
 
       <div className="sg-page">
-        {/* Top Glass Subpage Nav Pill (main menu per 1.2 & 2.1; logo only in Navbar per 1.4) */}
-        <header className="sg-glass sg-nav">
-          <nav className="sg-links" aria-label="Main Menu">
-            <Link to="/">Home</Link>
-            <Link to="/#workfolio">Work</Link>
-            <Link to="/services" aria-current="page">
-              Services
-            </Link>
-            <Link to="/agency">About Us</Link>
-            <Link to="/#request-quote">Connect</Link>
-          </nav>
+        {/* Top Glass Bar (keeps Dubai Studio status only — white Navbar is the single menu) */}
+        <div className="sg-glass sg-nav">
+          <span className="sg-cap opacity-85">{service.infoTitle}</span>
 
           <div className="sg-r">
             <span className="sg-cap">Dubai Studio</span>
           </div>
-        </header>
-
-        {/* Mobile Quick Subpage Pills (visible on < 980px where .sg-links hides) */}
-        <nav
-          className="flex flex-wrap gap-2 lg:hidden"
-          aria-label="Service Subpages"
-        >
-          {GLASS_SERVICES.map((svc) => {
-            const isCurrent = svc.slug === service.slug;
-            return (
-              <Link
-                key={svc.slug}
-                to={`/services/${svc.slug}`}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
-                  isCurrent
-                    ? 'bg-[#F37021] text-white'
-                    : 'bg-white/25 text-white border border-white/40 hover:bg-white/40'
-                }`}
-              >
-                {svc.name}
-              </Link>
-            );
-          })}
-        </nav>
+        </div>
 
         {/* Main Glass Hero Panel */}
         <section className="sg-glass sg-main">
@@ -258,7 +227,16 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
                     key={`${service.slug}-l-${row.label}`}
                     className="sg-specs-row"
                   >
-                    <strong>{row.label}:</strong> {row.value}
+                    <strong>{row.label}:</strong>{' '}
+                    {row.items ? (
+                      <div className="mt-0.5 space-y-0.5">
+                        {row.items.map((item) => (
+                          <div key={item}>{item}</div>
+                        ))}
+                      </div>
+                    ) : (
+                      row.value
+                    )}
                   </div>
                 ))}
               </div>
@@ -268,7 +246,16 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
                     key={`${service.slug}-r-${row.label}`}
                     className="sg-specs-row"
                   >
-                    <strong>{row.label}:</strong> {row.value}
+                    <strong>{row.label}:</strong>{' '}
+                    {row.items ? (
+                      <div className="mt-0.5 space-y-0.5">
+                        {row.items.map((item) => (
+                          <div key={item}>{item}</div>
+                        ))}
+                      </div>
+                    ) : (
+                      row.value
+                    )}
                   </div>
                 ))}
               </div>

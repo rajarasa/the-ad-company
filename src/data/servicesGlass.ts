@@ -53,7 +53,8 @@ export interface ServiceWorkItem {
 
 export interface ServiceInfoRow {
   label: string;
-  value: string;
+  value?: string;
+  items?: string[];
 }
 
 export interface GlassServiceItem {
@@ -107,7 +108,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     infoLeft: [
       {
         label: 'Includes',
-        value: 'Concept & script · Shoot & crew · Edit, grade & subtitles',
+        items: ['Concept & script', 'Shoot & crew', 'Edit, grade & subtitles'],
       },
     ],
     infoRight: [
@@ -222,7 +223,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     infoLeft: [
       {
         label: 'Includes',
-        value: 'Creative direction · Studio or location · Retouching',
+        items: ['Creative direction', 'Studio or location', 'Retouching'],
       },
     ],
     infoRight: [
@@ -324,7 +325,7 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     infoLeft: [
       {
         label: 'Includes',
-        value: 'Idea & script · Look & characters · Edit, music & voice',
+        items: ['Idea & script', 'Look & characters', 'Edit, music & voice'],
       },
     ],
     infoRight: [
@@ -431,14 +432,14 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     infoLeft: [
       {
         label: 'Includes',
-        value: 'Strategy & calendar · Post design & captions · Replies & reports',
+        items: ['Strategy & calendar', 'Post design & captions', 'Replies & reports'],
       },
     ],
     infoRight: [
       { label: 'Platforms', value: 'Instagram · TikTok · LinkedIn · Facebook' },
       { label: 'Delivery', value: 'Monthly, approved by you' },
     ],
-    metaTitle: 'Social Media Marketing Agency in Dubai | The Ad Company',
+    metaTitle: 'Social Media Marketing in Dubai | The Ad Company',
     metaDescription:
       'Social media marketing agency in Dubai. Monthly content for Instagram, TikTok, LinkedIn and Facebook: posts, Reels, community management, paid ads and reports.',
     sections: [
@@ -582,14 +583,14 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     infoLeft: [
       {
         label: 'Includes',
-        value: 'Technical SEO audits · Keyword research · On-page optimisation',
+        items: ['Technical SEO audits', 'Keyword research', 'On-page optimisation'],
       },
     ],
     infoRight: [
       { label: 'Focus', value: 'Google Search · Maps · Speed · Structure' },
       { label: 'Delivery', value: 'Monthly SEO reports' },
     ],
-    metaTitle: 'SEO Agency in Dubai | SEO Services | The Ad Company',
+    metaTitle: 'SEO Agency in Dubai | The Ad Company',
     metaDescription:
       'SEO agency in Dubai offering technical audits, keyword research and on-page SEO to grow your Google rankings, organic traffic and enquiries across the UAE.',
     sections: [],

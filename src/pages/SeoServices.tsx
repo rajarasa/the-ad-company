@@ -81,7 +81,7 @@ export default function SeoServices() {
   return (
     <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-hidden">
       <SeoHead
-        title="SEO Agency in Dubai | SEO Services | The Ad Company"
+        title="SEO Agency in Dubai | The Ad Company"
         description="SEO agency in Dubai offering technical audits, keyword research and on-page SEO to grow your Google rankings, organic traffic and enquiries across the UAE."
         path="/services/seo"
       />
@@ -93,42 +93,14 @@ export default function SeoServices() {
       />
 
       <div className="sg-page">
-        {/* Top Glass Subpage Nav Pill (main menu per 1.2 & 2.1; logo only in Navbar per 1.4) */}
-        <header className="sg-glass sg-nav">
-          <nav className="sg-links" aria-label="Main Menu">
-            <Link to="/">Home</Link>
-            <Link to="/#workfolio">Work</Link>
-            <Link to="/services" aria-current="page">
-              Services
-            </Link>
-            <Link to="/agency">About Us</Link>
-            <Link to="/#request-quote">Connect</Link>
-          </nav>
+        {/* Top Glass Bar (keeps Dubai Studio status only — white Navbar is the single menu) */}
+        <div className="sg-glass sg-nav">
+          <span className="sg-cap opacity-85">{seoInfo.infoTitle}</span>
 
           <div className="sg-r">
             <span className="sg-cap">Dubai Studio</span>
           </div>
-        </header>
-
-        {/* Mobile Quick Subpage Pills */}
-        <nav
-          className="flex flex-wrap gap-2 lg:hidden"
-          aria-label="Service Subpages"
-        >
-          {GLASS_SERVICES.map((svc) => (
-            <Link
-              key={svc.slug}
-              to={`/services/${svc.slug}`}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition-colors ${
-                svc.slug === 'seo'
-                  ? 'bg-[#F37021] text-white'
-                  : 'bg-white/25 text-white border border-white/40 hover:bg-white/40'
-              }`}
-            >
-              {svc.name}
-            </Link>
-          ))}
-        </nav>
+        </div>
 
         {/* Main Glass Hero Panel */}
         <section className="sg-glass sg-main">
@@ -142,14 +114,32 @@ export default function SeoServices() {
                 <div className="sg-specs-title">{seoInfo.infoTitle}</div>
                 {seoInfo.infoLeft.map((row) => (
                   <div key={row.label} className="sg-specs-row">
-                    <strong>{row.label}:</strong> {row.value}
+                    <strong>{row.label}:</strong>{' '}
+                    {row.items ? (
+                      <div className="mt-0.5 space-y-0.5">
+                        {row.items.map((item) => (
+                          <div key={item}>{item}</div>
+                        ))}
+                      </div>
+                    ) : (
+                      row.value
+                    )}
                   </div>
                 ))}
               </div>
               <div className="sg-c2">
                 {seoInfo.infoRight.map((row) => (
                   <div key={row.label} className="sg-specs-row">
-                    <strong>{row.label}:</strong> {row.value}
+                    <strong>{row.label}:</strong>{' '}
+                    {row.items ? (
+                      <div className="mt-0.5 space-y-0.5">
+                        {row.items.map((item) => (
+                          <div key={item}>{item}</div>
+                        ))}
+                      </div>
+                    ) : (
+                      row.value
+                    )}
                   </div>
                 ))}
               </div>

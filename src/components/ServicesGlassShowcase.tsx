@@ -152,7 +152,16 @@ export default function ServicesGlassShowcase({
                     key={`${active.slug}-l-${row.label}`}
                     className="sg-specs-row"
                   >
-                    <strong>{row.label}:</strong> {row.value}
+                    <strong>{row.label}:</strong>{' '}
+                    {row.items ? (
+                      <div className="mt-0.5 space-y-0.5">
+                        {row.items.map((item) => (
+                          <div key={item}>{item}</div>
+                        ))}
+                      </div>
+                    ) : (
+                      row.value
+                    )}
                   </div>
                 ))}
               </div>
@@ -162,7 +171,16 @@ export default function ServicesGlassShowcase({
                     key={`${active.slug}-r-${row.label}`}
                     className="sg-specs-row"
                   >
-                    <strong>{row.label}:</strong> {row.value}
+                    <strong>{row.label}:</strong>{' '}
+                    {row.items ? (
+                      <div className="mt-0.5 space-y-0.5">
+                        {row.items.map((item) => (
+                          <div key={item}>{item}</div>
+                        ))}
+                      </div>
+                    ) : (
+                      row.value
+                    )}
                   </div>
                 ))}
               </div>
