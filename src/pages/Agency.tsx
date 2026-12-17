@@ -42,6 +42,9 @@ export default function Agency() {
         {/* Top Centered Title & Intro Copy */}
         <section className="mx-auto max-w-[920px] lg:max-w-[56rem] px-6 sm:px-10 lg:px-0 pt-14 sm:pt-20 lg:pt-[6rem] pb-14 sm:pb-20 lg:pb-[6rem] text-center">
           <Reveal>
+            <p className="text-[12px] lg:text-[0.82rem] font-semibold tracking-[0.28em] text-[#F37021] uppercase mb-3">
+              Meet the crew
+            </p>
             <h1 className="text-[38px] sm:text-[52px] lg:text-[3.75rem] font-normal tracking-tight text-[#606060] leading-tight">
               About The Ad Company
             </h1>

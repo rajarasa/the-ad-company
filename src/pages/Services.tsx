@@ -31,6 +31,9 @@ export default function Services() {
         {/* ================= TOP EDITORIAL HEADER ================= */}
         <header>
           <Reveal>
+            <p className="text-[12px] lg:text-[0.82rem] font-semibold tracking-[0.28em] text-[#F37021] uppercase mb-3">
+              How we can help
+            </p>
             <p className="leading-[1.12] tracking-tight text-[#606060]">
               <span className="block text-[26px] sm:text-[38px] lg:text-[3rem] font-normal">
                 Agency Services by

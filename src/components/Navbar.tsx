@@ -14,7 +14,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/', hash: 'workfolio' },
   { label: 'Services', to: '/services' },
-  { label: 'Agency', to: '/agency' },
+  { label: 'About Us', to: '/agency' },
   { label: 'Connect', to: '/', hash: 'request-quote' },
 ];
 

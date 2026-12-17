@@ -51,18 +51,25 @@ export interface ServiceWorkItem {
   poster?: string;
 }
 
+export interface ServiceInfoRow {
+  label: string;
+  value: string;
+}
+
 export interface GlassServiceItem {
   num: string;
   name: string;
   fullName: string;
   heroTitle: string;
+  heroIntro?: string;
   heroAlt: string;
   slug: string;
   fp: string;
   img: string;
   chip: [string, string];
-  spec: string[];
-  spec2: string[];
+  infoTitle: string;
+  infoLeft: ServiceInfoRow[];
+  infoRight: ServiceInfoRow[];
   metaTitle: string;
   metaDescription: string;
   sections: ServiceSection[];
@@ -79,7 +86,7 @@ export interface GlassServiceItem {
     prefix: string;
     highlight: string;
     subtitle: string;
-    metaLeft: [string, string, string];
+    metaLeft: [string, string];
     metaRight: [string, string];
   };
 }
@@ -89,31 +96,25 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '01',
     name: 'Videography',
     fullName: 'Videography',
-    heroTitle: 'Video Production Company in Dubai',
-    heroAlt: 'Video production crew and camera setup in Dubai by The Ad Company',
+    heroTitle: 'Video Production in Dubai',
+    heroAlt:
+      'Video production crew and camera setup in Dubai by The Ad Company',
     slug: 'videography',
     fp: '50% 24%',
     img: pVideography,
     chip: ['Brand films', 'Reels · events'],
-    spec: [
-      'Videography',
-      'By The Ad Co. studio',
-      'Dubai, UAE',
-      '',
-      'Includes',
-      'Concept and script',
-      'Shoot and crew',
-      'Edit, grade, subtitles',
+    infoTitle: 'Videography',
+    infoLeft: [
+      {
+        label: 'Includes',
+        value: 'Concept & script · Shoot & crew · Edit, grade & subtitles',
+      },
     ],
-    spec2: [
-      'Formats:',
-      'Reels · TikTok',
-      'YouTube · Web',
-      '',
-      'Delivery:',
-      'Main film + cut-downs',
+    infoRight: [
+      { label: 'Formats', value: 'Reels · TikTok · YouTube · Web' },
+      { label: 'Delivery', value: 'Main film + cut-downs' },
     ],
-    metaTitle: 'Video Production Company in Dubai | The Ad Company',
+    metaTitle: 'Video Production in Dubai | The Ad Company',
     metaDescription:
       'Video production company in Dubai for brand films, corporate videos, Reels and events. We script, film and edit, with cuts sized for social media and web.',
     sections: [
@@ -195,11 +196,12 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     },
     footerCard: {
       thumb: videoDodge,
-      thumbAlt: 'Dodge SUV desert commercial shoot in Dubai by The Ad Company',
+      thumbAlt:
+        'Dodge SUV desert commercial shoot in Dubai by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'DODGE',
       subtitle: 'DESERT SHOOT ↗',
-      metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
+      metaLeft: ['Latest work', 'by The Ad Company'],
       metaRight: ['Car film', 'behind the scenes'],
     },
   },
@@ -207,31 +209,27 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     num: '02',
     name: 'Photography',
     fullName: 'Photography',
-    heroTitle: 'Product & Commercial Photography in Dubai',
-    heroAlt: 'Commercial studio portrait photography lighting in Dubai by The Ad Company',
+    heroTitle: 'Commercial Photography in Dubai',
+    heroIntro:
+      'From creative direction to final retouch, in our studio or on location.',
+    heroAlt:
+      'Commercial studio portrait photography lighting in Dubai by The Ad Company',
     slug: 'photography',
     fp: '50% 18%',
     img: pPhotography,
     chip: ['Campaigns', 'Product · portrait'],
-    spec: [
-      'Photography',
-      'By The Ad Co. studio',
-      'Dubai, UAE',
-      '',
-      'Includes',
-      'Creative direction',
-      'Studio or location',
-      'Retouching',
+    infoTitle: 'Photography',
+    infoLeft: [
+      {
+        label: 'Includes',
+        value: 'Creative direction · Studio or location · Retouching',
+      },
     ],
-    spec2: [
-      'Use for:',
-      'Ads · Social',
-      'Web · Print',
-      '',
-      'Delivery:',
-      'Edited image sets',
+    infoRight: [
+      { label: 'Use for', value: 'Ads · Social · Web · Print' },
+      { label: 'Delivery', value: 'Edited image sets' },
     ],
-    metaTitle: 'Product & Commercial Photography Dubai | The Ad Company',
+    metaTitle: 'Commercial Photography in Dubai | The Ad Company',
     metaDescription:
       'Product and commercial photography in Dubai. Studio or location shoots for products, fashion and portraits, retouched and ready for web, social and print.',
     sections: [
@@ -302,11 +300,12 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     ],
     footerCard: {
       thumb: portraitWitch,
-      thumbAlt: 'Themed Halloween studio portrait set in Dubai by The Ad Company',
+      thumbAlt:
+        'Themed Halloween studio portrait set in Dubai by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'HALLOWEEN',
       subtitle: 'PORTRAIT SET ↗',
-      metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
+      metaLeft: ['Latest work', 'by The Ad Company'],
       metaRight: ['Themed', 'studio shoot'],
     },
   },
@@ -315,28 +314,22 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     name: 'AI Video',
     fullName: 'AI Video Creation',
     heroTitle: 'AI Video Production in Dubai',
-    heroAlt: 'AI generated futuristic visual scene created in Dubai by The Ad Company',
+    heroAlt:
+      'AI generated futuristic visual scene created in Dubai by The Ad Company',
     slug: 'ai-video-creation',
     fp: '40% 28%',
     img: pAiVideo,
     chip: ['AI ads', 'Characters · worlds'],
-    spec: [
-      'AI Video Creation',
-      'By The Ad Co. studio',
-      'Dubai, UAE',
-      '',
-      'Includes',
-      'Idea and script',
-      'Look and characters',
-      'Edit, music, voice',
+    infoTitle: 'AI Video Creation',
+    infoLeft: [
+      {
+        label: 'Includes',
+        value: 'Idea & script · Look & characters · Edit, music & voice',
+      },
     ],
-    spec2: [
-      'Best for:',
-      'Ideas too costly',
-      'to film',
-      '',
-      'Delivery:',
-      'Every format you need',
+    infoRight: [
+      { label: 'Best for', value: 'High-concept ideas · Brand mascots' },
+      { label: 'Delivery', value: 'Every format you need' },
     ],
     metaTitle: 'AI Video Production in Dubai | The Ad Company',
     metaDescription:
@@ -394,62 +387,56 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         src: aiChameleon2,
         title: 'Chameleon Studio Concept',
-        alt: 'AI generated colourful chameleon studio campaign frame by The Ad Company Dubai',
+        alt: 'AI generated colourful chameleon studio campaign frame by The Ad Company',
       },
       {
         src: video5,
         title: 'Animals at Work — Office Series',
-        alt: 'Animals at Work AI office video series frame by The Ad Company Dubai',
+        alt: 'Animals at Work AI office video series frame by The Ad Company',
       },
       {
         src: video6,
         title: 'Animals at Work — Character Campaign',
-        alt: 'Animals at Work bespoke AI character ad visual by The Ad Company Dubai',
+        alt: 'Animals at Work bespoke AI character ad visual by The Ad Company',
       },
     ],
     ctaSection: {
       heading: 'Discuss Your AI Video Idea',
       intro:
-        'Have an imaginative concept, mascot or launch campaign in mind? Share your brief with our Dubai AI studio and we will map out the visual direction.',
+        'Have an imaginative concept, mascot or launch campaign in mind? Share your brief with The Ad Company AI studio and we will map out the visual direction.',
       buttonText: 'Discuss your idea',
     },
     footerCard: {
       thumb: aiMonkey,
-      thumbAlt: 'Animals at Work AI monkey character campaign by The Ad Company Dubai',
+      thumbAlt: 'Animals at Work AI monkey character campaign by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'AI',
       subtitle: 'CHARACTER SET ↗',
-      metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
+      metaLeft: ['Latest work', 'by The Ad Company'],
       metaRight: ['Animals at work', 'AI series'],
     },
   },
   {
     num: '04',
     name: 'Social Media',
-    fullName: 'Social Media Management',
+    fullName: 'Social Media Marketing',
     heroTitle: 'Social Media Marketing Agency in Dubai',
-    heroAlt: 'Social media campaign production and strategy studio in Dubai by The Ad Company',
+    heroAlt:
+      'Social media campaign production and strategy studio in Dubai by The Ad Company',
     slug: 'social-media-management',
     fp: '50% 22%',
     img: pSocialMedia,
     chip: ['Monthly plans', 'Design · posting'],
-    spec: [
-      'Social Media Mgmt.',
-      'By The Ad Co. studio',
-      'Dubai, UAE',
-      '',
-      'Includes',
-      'Strategy and calendar',
-      'Post design, captions',
-      'Replies and reports',
+    infoTitle: 'Social Media Marketing',
+    infoLeft: [
+      {
+        label: 'Includes',
+        value: 'Strategy & calendar · Post design & captions · Replies & reports',
+      },
     ],
-    spec2: [
-      'Platforms:',
-      'Instagram · TikTok',
-      'LinkedIn · Facebook',
-      '',
-      'Delivery:',
-      'Monthly, approved by you',
+    infoRight: [
+      { label: 'Platforms', value: 'Instagram · TikTok · LinkedIn · Facebook' },
+      { label: 'Delivery', value: 'Monthly, approved by you' },
     ],
     metaTitle: 'Social Media Marketing Agency in Dubai | The Ad Company',
     metaDescription:
@@ -542,41 +529,42 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
       {
         src: socialEpBeyond,
         title: 'EP Packaging — Beyond The Package',
-        alt: 'EP Packaging Beyond The Package social media poster by The Ad Company Dubai',
+        alt: 'EP Packaging Beyond The Package social media poster by The Ad Company',
       },
       {
         src: socialEpProtects,
         title: 'EP Packaging — Packaging That Protects',
-        alt: 'EP Packaging Packaging That Protects campaign visual by The Ad Company Dubai',
+        alt: 'EP Packaging Packaging That Protects campaign visual by The Ad Company',
       },
       {
         src: socialOpacDuo,
         title: 'OPAC Eyewear — Visible By Choice',
-        alt: 'OPAC Eyewear Visible By Choice duo eyewear campaign by The Ad Company Dubai',
+        alt: 'OPAC Eyewear Visible By Choice duo eyewear campaign by The Ad Company',
       },
       {
         src: socialOpacSpider,
         title: 'OPAC Eyewear — Collection 001',
-        alt: 'OPAC Eyewear Collection 001 editorial social visual by The Ad Company Dubai',
+        alt: 'OPAC Eyewear Collection 001 editorial social visual by The Ad Company',
       },
       {
         src: socialOpacMen,
         title: 'OPAC Eyewear — Men Portrait Campaign',
-        alt: 'OPAC Eyewear men sunglasses campaign visual by The Ad Company Dubai',
+        alt: 'OPAC Eyewear men sunglasses campaign visual by The Ad Company',
       },
       {
         src: socialOpacWoman,
         title: 'OPAC Eyewear — SS26 Limited',
-        alt: 'OPAC Eyewear SS26 Limited social media visual by The Ad Company Dubai',
+        alt: 'OPAC Eyewear SS26 Limited social media visual by The Ad Company',
       },
     ],
     footerCard: {
       thumb: socialEpPerformance,
-      thumbAlt: 'EP Packaging Built For Performance social media campaign by The Ad Company Dubai',
+      thumbAlt:
+        'EP Packaging Built For Performance social media campaign by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'EP',
       subtitle: 'SOCIAL SET ↗',
-      metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
+      metaLeft: ['Latest work', 'by The Ad Company'],
       metaRight: ['Packaging', 'campaign series'],
     },
   },
@@ -590,23 +578,16 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     fp: '50% 50%',
     img: pSeoAgency,
     chip: ['Search growth', 'Audits · rankings'],
-    spec: [
-      'SEO Agency',
-      'By The Ad Co. studio',
-      'Dubai, UAE',
-      '',
-      'Includes',
-      'Technical SEO audits',
-      'Keyword research',
-      'On-page optimisation',
+    infoTitle: 'SEO Services',
+    infoLeft: [
+      {
+        label: 'Includes',
+        value: 'Technical SEO audits · Keyword research · On-page optimisation',
+      },
     ],
-    spec2: [
-      'Focus:',
-      'Google Search · Maps',
-      'Speed · Structure',
-      '',
-      'Delivery:',
-      'Monthly SEO reports',
+    infoRight: [
+      { label: 'Focus', value: 'Google Search · Maps · Speed · Structure' },
+      { label: 'Delivery', value: 'Monthly SEO reports' },
     ],
     metaTitle: 'SEO Agency in Dubai | SEO Services | The Ad Company',
     metaDescription:
@@ -616,11 +597,12 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     recentWork: [],
     footerCard: {
       thumb: videoDodge,
-      thumbAlt: 'Dodge SUV desert commercial shoot in Dubai by The Ad Company',
+      thumbAlt:
+        'Dodge SUV desert commercial shoot in Dubai by The Ad Company',
       prefix: 'NEW · ',
       highlight: 'DODGE',
       subtitle: 'DESERT SHOOT ↗',
-      metaLeft: ['Latest work', 'by The Ad Co.', '2026'],
+      metaLeft: ['Latest work', 'by The Ad Company'],
       metaRight: ['Car film', 'behind the scenes'],
     },
   },

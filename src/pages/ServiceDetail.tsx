@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Menu, Play, X } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import {
   GLASS_SERVICES,
@@ -203,33 +203,20 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
       />
 
       <div className="sg-page">
-        {/* Top Glass Subpage Nav Pill */}
+        {/* Top Glass Subpage Nav Pill (main menu per 1.2 & 2.1; logo only in Navbar per 1.4) */}
         <header className="sg-glass sg-nav">
-          <Link className="sg-logo" to="/services">
-            THE AD CO<b>.</b>
-          </Link>
-
-          <nav className="sg-links" aria-label="Services">
-            {GLASS_SERVICES.map((svc) => (
-              <Link
-                key={svc.slug}
-                to={`/services/${svc.slug}`}
-                aria-current={svc.slug === service.slug ? 'page' : undefined}
-              >
-                {svc.name}
-              </Link>
-            ))}
+          <nav className="sg-links" aria-label="Main Menu">
+            <Link to="/">Home</Link>
+            <Link to="/#workfolio">Work</Link>
+            <Link to="/services" aria-current="page">
+              Services
+            </Link>
+            <Link to="/agency">About Us</Link>
+            <Link to="/#request-quote">Connect</Link>
           </nav>
 
           <div className="sg-r">
-            <span className="sg-circ" title="Dubai, UAE">
-              AE
-            </span>
-            <span className="sg-cap">
-              Dubai studio
-              <br />
-              Services 2026
-            </span>
+            <span className="sg-cap">Dubai Studio</span>
           </div>
         </header>
 
@@ -259,32 +246,31 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
         {/* Main Glass Hero Panel */}
         <section className="sg-glass sg-main">
           <div className="sg-head">
-            <div className="sg-mini">
-              THE AD CO<b>.</b>
-            </div>
-
             <span className="sg-num" aria-hidden="true">
               <span>{service.num}</span>
             </span>
 
-            <div className="sg-specs sg-cap">
+            <div className="sg-specs">
               <div>
-                {service.spec.map((line, i) =>
-                  line ? (
-                    <div key={`${service.slug}-s1-${i}`}>{line}</div>
-                  ) : (
-                    <div key={`${service.slug}-g1-${i}`} className="sg-gap" />
-                  )
-                )}
+                <div className="sg-specs-title">{service.infoTitle}</div>
+                {service.infoLeft.map((row) => (
+                  <div
+                    key={`${service.slug}-l-${row.label}`}
+                    className="sg-specs-row"
+                  >
+                    <strong>{row.label}:</strong> {row.value}
+                  </div>
+                ))}
               </div>
               <div className="sg-c2">
-                {service.spec2.map((line, i) =>
-                  line ? (
-                    <div key={`${service.slug}-s2-${i}`}>{line}</div>
-                  ) : (
-                    <div key={`${service.slug}-g2-${i}`} className="sg-gap" />
-                  )
-                )}
+                {service.infoRight.map((row) => (
+                  <div
+                    key={`${service.slug}-r-${row.label}`}
+                    className="sg-specs-row"
+                  >
+                    <strong>{row.label}:</strong> {row.value}
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -295,14 +281,10 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               <Link
                 className="sg-rnd"
                 to="/services"
-                aria-label="All services"
+                aria-label="Menu"
+                title="Menu"
               >
-                <svg viewBox="0 0 24 24">
-                  <circle cx="8" cy="8" r="1.4" />
-                  <circle cx="16" cy="8" r="1.4" />
-                  <circle cx="8" cy="16" r="1.4" />
-                  <circle cx="16" cy="16" r="1.4" />
-                </svg>
+                <Menu className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -314,8 +296,8 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               style={{ backgroundImage: `url(${desertBg})` }}
             >
               <span className="sg-t">
+                <span className="sg-cap block mb-1">Next service →</span>
                 <b>{nextServiceCard.name.toUpperCase()}</b>
-                <span className="sg-cap">Next service</span>
               </span>
               <img
                 className="sg-full"
@@ -326,8 +308,7 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               />
               <span className="sg-rnd" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="6" />
-                  <path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </span>
             </Link>
@@ -356,7 +337,9 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
               <h1 style={{ margin: 0, font: 'inherit' }}>
                 <b>{service.heroTitle}</b>
               </h1>
-              <span className="sg-cap">Service {service.num}</span>
+              {service.heroIntro && (
+                <p className="sg-hero-intro">{service.heroIntro}</p>
+              )}
             </div>
 
             <div className="sg-bubble" />
@@ -618,8 +601,6 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
             {service.footerCard.metaLeft[0]}
             <br />
             {service.footerCard.metaLeft[1]}
-            <br />
-            {service.footerCard.metaLeft[2]}
           </div>
 
           <div className="sg-cap">

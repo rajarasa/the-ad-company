@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { GLASS_SERVICES, desertBg, pSeoAgency } from '../data/servicesGlass';
 import '../styles/services-glass.css';
@@ -75,6 +76,7 @@ const SEO_SECTIONS = [
 
 export default function SeoServices() {
   const firstService = GLASS_SERVICES[0];
+  const seoInfo = GLASS_SERVICES.find((s) => s.slug === 'seo') ?? GLASS_SERVICES[4];
 
   return (
     <div className="sg-scope sg-desert-stage min-h-screen w-full overflow-hidden">
@@ -91,33 +93,20 @@ export default function SeoServices() {
       />
 
       <div className="sg-page">
-        {/* Top Glass Subpage Nav Pill */}
+        {/* Top Glass Subpage Nav Pill (main menu per 1.2 & 2.1; logo only in Navbar per 1.4) */}
         <header className="sg-glass sg-nav">
-          <Link className="sg-logo" to="/services">
-            THE AD CO<b>.</b>
-          </Link>
-
-          <nav className="sg-links" aria-label="Services">
-            {GLASS_SERVICES.map((svc) => (
-              <Link
-                key={svc.slug}
-                to={`/services/${svc.slug}`}
-                aria-current={svc.slug === 'seo' ? 'page' : undefined}
-              >
-                {svc.name}
-              </Link>
-            ))}
+          <nav className="sg-links" aria-label="Main Menu">
+            <Link to="/">Home</Link>
+            <Link to="/#workfolio">Work</Link>
+            <Link to="/services" aria-current="page">
+              Services
+            </Link>
+            <Link to="/agency">About Us</Link>
+            <Link to="/#request-quote">Connect</Link>
           </nav>
 
           <div className="sg-r">
-            <span className="sg-circ" title="Dubai, UAE">
-              AE
-            </span>
-            <span className="sg-cap">
-              Dubai studio
-              <br />
-              Services 2026
-            </span>
+            <span className="sg-cap">Dubai Studio</span>
           </div>
         </header>
 
@@ -141,35 +130,28 @@ export default function SeoServices() {
           ))}
         </nav>
 
-        {/* Main Glass Hero Panel (matches 01–04 structure + Next 5/5 loop to Videography) */}
+        {/* Main Glass Hero Panel */}
         <section className="sg-glass sg-main">
           <div className="sg-head">
-            <div className="sg-mini">
-              THE AD CO<b>.</b>
-            </div>
-
             <span className="sg-num" aria-hidden="true">
               <span>05</span>
             </span>
 
-            <div className="sg-specs sg-cap">
+            <div className="sg-specs">
               <div>
-                <div>SEO Services</div>
-                <div>By The Ad Co. studio</div>
-                <div>Dubai, UAE</div>
-                <div className="sg-gap" />
-                <div>Includes</div>
-                <div>Technical SEO audits</div>
-                <div>Keyword research</div>
-                <div>On-page optimisation</div>
+                <div className="sg-specs-title">{seoInfo.infoTitle}</div>
+                {seoInfo.infoLeft.map((row) => (
+                  <div key={row.label} className="sg-specs-row">
+                    <strong>{row.label}:</strong> {row.value}
+                  </div>
+                ))}
               </div>
               <div className="sg-c2">
-                <div>Focus:</div>
-                <div>Google Search · Maps</div>
-                <div>Speed · Structure</div>
-                <div className="sg-gap" />
-                <div>Delivery:</div>
-                <div>Monthly SEO reports</div>
+                {seoInfo.infoRight.map((row) => (
+                  <div key={row.label} className="sg-specs-row">
+                    <strong>{row.label}:</strong> {row.value}
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -180,14 +162,10 @@ export default function SeoServices() {
               <Link
                 className="sg-rnd"
                 to="/services"
-                aria-label="All services"
+                aria-label="Menu"
+                title="Menu"
               >
-                <svg viewBox="0 0 24 24">
-                  <circle cx="8" cy="8" r="1.4" />
-                  <circle cx="16" cy="8" r="1.4" />
-                  <circle cx="8" cy="16" r="1.4" />
-                  <circle cx="16" cy="16" r="1.4" />
-                </svg>
+                <Menu className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -199,8 +177,8 @@ export default function SeoServices() {
               style={{ backgroundImage: `url(${desertBg})` }}
             >
               <span className="sg-t">
+                <span className="sg-cap block mb-1">Next service →</span>
                 <b>{firstService.name.toUpperCase()}</b>
-                <span className="sg-cap">Next service</span>
               </span>
               <img
                 className="sg-full"
@@ -211,8 +189,7 @@ export default function SeoServices() {
               />
               <span className="sg-rnd" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="6" />
-                  <path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </span>
             </Link>
@@ -239,7 +216,6 @@ export default function SeoServices() {
               <h1 style={{ margin: 0, font: 'inherit' }}>
                 <b>SEO Agency in Dubai</b>
               </h1>
-              <span className="sg-cap">Service 05</span>
             </div>
 
             <div className="sg-bubble" />
@@ -288,6 +264,33 @@ export default function SeoServices() {
                   <path d="M12 5v14M5 12h14" />
                 </svg>
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* SEO Practical Explainer Section (3.3) */}
+        <section className="sg-glass sg-panel">
+          <h2>How SEO Helps Your Business</h2>
+          <p className="sg-intro">
+            Say you run a café in Jumeirah. When someone nearby searches
+            ‘breakfast spots in Jumeirah’, you want to be on the first page.
+            Here’s how we get you there:
+          </p>
+          <div className="sg-steps sg-steps-3">
+            <div className="sg-step">
+              <span className="sg-n">01</span>
+              <h3>Technical audit</h3>
+              <p>We fix what stops Google reading your site.</p>
+            </div>
+            <div className="sg-step">
+              <span className="sg-n">02</span>
+              <h3>Keyword strategy</h3>
+              <p>We find the searches your customers actually type.</p>
+            </div>
+            <div className="sg-step">
+              <span className="sg-n">03</span>
+              <h3>On-page optimisation</h3>
+              <p>We shape your pages to answer those searches.</p>
             </div>
           </div>
         </section>
@@ -362,8 +365,6 @@ export default function SeoServices() {
             {firstService.footerCard.metaLeft[0]}
             <br />
             {firstService.footerCard.metaLeft[1]}
-            <br />
-            {firstService.footerCard.metaLeft[2]}
           </div>
 
           <div className="sg-cap">

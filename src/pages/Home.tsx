@@ -10,7 +10,6 @@ import {
   ChevronRight,
   CheckCircle2,
   AlertCircle,
-  ArrowUpRight,
 } from 'lucide-react';
 import Reveal from '../components/Reveal';
 import SeoHead from '../components/SeoHead';
@@ -265,55 +264,61 @@ export default function Home() {
           </Reveal>
 
           <Reveal delay={140}>
-            <div className="mt-8 lg:mt-[2.25rem] grid grid-cols-1 md:grid-cols-6 gap-4 lg:gap-[1.25rem]">
+            <div className="mt-10 lg:mt-[3rem] divide-y divide-white/15 border-y border-white/15">
               {[
                 {
                   title: 'Social Media Marketing',
-                  desc: 'Monthly content calendars, Reels, community management and paid social across Instagram, TikTok, LinkedIn and Facebook.',
+                  summary:
+                    'Content calendars · Reels · Community management · Paid social',
+                  cta: 'Explore social media marketing',
                   to: '/services/social-media-management',
-                  span: 'md:col-span-2',
                 },
                 {
-                  title: 'Video Production',
-                  desc: 'Brand films, commercial shoots, Reels and event highlights handled from script to colour grade in Dubai.',
+                  title: 'Videography',
+                  summary:
+                    'Brand films · Commercial shoots · Reels · Event highlights',
+                  cta: 'Explore videography',
                   to: '/services/videography',
-                  span: 'md:col-span-2',
                 },
                 {
                   title: 'SEO Services',
-                  desc: 'Technical audits, keyword strategy and on-page optimisation built to grow organic search traffic and enquiries.',
+                  summary:
+                    'Technical audits · Keyword strategy · On-page optimisation · Monthly reports',
+                  cta: 'Explore SEO services',
                   to: '/services/seo',
-                  span: 'md:col-span-2',
                 },
                 {
                   title: 'Commercial Photography',
-                  desc: 'Studio and location photography in Dubai for products, portraits and fashion campaigns with full retouching.',
+                  summary:
+                    'Product shoots · Fashion campaigns · Studio & location portraits · Retouching',
+                  cta: 'Explore commercial photography',
                   to: '/services/photography',
-                  span: 'md:col-span-3',
                 },
                 {
                   title: 'AI Video Production',
-                  desc: 'Original AI video ads, brand characters and imaginative worlds crafted from script to final edit.',
+                  summary:
+                    'AI video ads · Brand characters · Custom worlds · Voiceover & edit',
+                  cta: 'Explore AI video production',
                   to: '/services/ai-video-creation',
-                  span: 'md:col-span-3',
                 },
               ].map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className={`${item.span} group flex flex-col justify-between rounded-[16px] lg:rounded-[1.125rem] border border-white/12 bg-white/[0.04] p-5 lg:p-[1.5rem] hover:border-[#F37021]/70 hover:bg-white/[0.07] transition-all`}
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-6 lg:py-[1.65rem] transition-colors hover:bg-white/[0.03] px-2 -mx-2 rounded-lg"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[17px] lg:text-[1.15rem] font-semibold text-white group-hover:text-[#F37021] transition-colors">
-                        {item.title}
-                      </h3>
-                      <ArrowUpRight className="h-4 w-4 lg:h-[1rem] lg:w-[1rem] shrink-0 text-white/60 group-hover:text-[#F37021] transition-colors" />
-                    </div>
-                    <p className="mt-2 text-[13.5px] lg:text-[0.88rem] font-light leading-relaxed text-white/75">
-                      {item.desc}
+                    <h3 className="font-display font-bold text-[21px] sm:text-[23px] lg:text-[1.45rem] tracking-tight text-white group-hover:text-[#F37021] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] lg:text-[0.95rem] font-light text-white/75">
+                      {item.summary}
                     </p>
                   </div>
+
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] lg:text-[0.92rem] font-semibold text-[#F37021] group-hover:translate-x-1 transition-transform shrink-0">
+                    <span>{item.cta} →</span>
+                  </span>
                 </Link>
               ))}
             </div>
@@ -327,7 +332,7 @@ export default function Home() {
         >
           <Reveal>
             <p className="text-[11px] lg:text-[0.78rem] font-semibold tracking-[0.28em] text-[#F37021] uppercase mb-2 lg:mb-[0.65rem]">
-              Workfolio
+              What we create
             </p>
             <h2 className={`${SECTION_TITLE} mb-8 sm:mb-10 lg:mb-[2.75rem]`}>
               <span className="font-light">Selected </span>
@@ -632,9 +637,12 @@ export default function Home() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Behance"
-                      className="text-[20px] lg:text-[1.4rem] font-extrabold tracking-tight leading-none hover:opacity-80 transition-opacity"
+                      className="inline-flex items-center gap-1.5 text-[15px] lg:text-[1.02rem] font-bold tracking-tight leading-none hover:opacity-80 transition-opacity"
                     >
-                      Bē
+                      <span className="text-[20px] lg:text-[1.35rem] font-extrabold">
+                        Bē
+                      </span>
+                      <span>Behance</span>
                     </a>
                   </div>
                 </div>

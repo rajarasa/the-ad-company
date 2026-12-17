@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 import {
   GLASS_SERVICES,
   desertBg,
@@ -125,14 +126,7 @@ export default function ServicesGlassShowcase({
           </nav>
 
           <div className="sg-r">
-            <span className="sg-circ" title="Dubai, UAE">
-              AE
-            </span>
-            <span className="sg-cap">
-              Dubai studio
-              <br />
-              Services 2026
-            </span>
+            <span className="sg-cap">Dubai Studio</span>
           </div>
         </header>
 
@@ -146,32 +140,31 @@ export default function ServicesGlassShowcase({
           }}
         >
           <div className="sg-head">
-            <div className="sg-mini">
-              THE AD CO<b>.</b>
-            </div>
-
             <span className="sg-num" aria-hidden="true">
               <span>{active.num}</span>
             </span>
 
-            <div className={`sg-specs sg-cap sg-fade ${fading ? 'sg-out' : ''}`}>
+            <div className={`sg-specs sg-fade ${fading ? 'sg-out' : ''}`}>
               <div>
-                {active.spec.map((line, i) =>
-                  line ? (
-                    <div key={`${active.slug}-s1-${i}`}>{line}</div>
-                  ) : (
-                    <div key={`${active.slug}-g1-${i}`} className="sg-gap" />
-                  )
-                )}
+                <div className="sg-specs-title">{active.infoTitle}</div>
+                {active.infoLeft.map((row) => (
+                  <div
+                    key={`${active.slug}-l-${row.label}`}
+                    className="sg-specs-row"
+                  >
+                    <strong>{row.label}:</strong> {row.value}
+                  </div>
+                ))}
               </div>
               <div className="sg-c2">
-                {active.spec2.map((line, i) =>
-                  line ? (
-                    <div key={`${active.slug}-s2-${i}`}>{line}</div>
-                  ) : (
-                    <div key={`${active.slug}-g2-${i}`} className="sg-gap" />
-                  )
-                )}
+                {active.infoRight.map((row) => (
+                  <div
+                    key={`${active.slug}-r-${row.label}`}
+                    className="sg-specs-row"
+                  >
+                    <strong>{row.label}:</strong> {row.value}
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -192,15 +185,11 @@ export default function ServicesGlassShowcase({
 
               <Link
                 className="sg-rnd"
-                to={`/services/${active.slug}`}
-                aria-label={`Open ${active.fullName} page`}
+                to="/services"
+                aria-label="Menu"
+                title="All Services"
               >
-                <svg viewBox="0 0 24 24">
-                  <circle cx="8" cy="8" r="1.4" />
-                  <circle cx="16" cy="8" r="1.4" />
-                  <circle cx="8" cy="16" r="1.4" />
-                  <circle cx="16" cy="16" r="1.4" />
-                </svg>
+                <Menu className="h-4 w-4" />
               </Link>
             </div>
           </div>
@@ -213,8 +202,8 @@ export default function ServicesGlassShowcase({
               style={{ backgroundImage: `url(${desertBg})` }}
             >
               <span className="sg-t">
+                <span className="sg-cap block mb-1">Next service →</span>
                 <b>{next.name.toUpperCase()}</b>
-                <span className="sg-cap">Next service</span>
               </span>
               <img
                 className="sg-full"
@@ -225,8 +214,7 @@ export default function ServicesGlassShowcase({
               />
               <span className="sg-rnd" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="6" />
-                  <path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
               </span>
             </Link>
@@ -258,9 +246,9 @@ export default function ServicesGlassShowcase({
               <b className={`sg-fade ${fading ? 'sg-out' : ''}`}>
                 {active.name.toUpperCase()}
               </b>
-              <span className={`sg-cap sg-fade ${fading ? 'sg-out' : ''}`}>
-                Service {active.num}
-              </span>
+              {active.heroIntro && (
+                <p className="sg-hero-intro">{active.heroIntro}</p>
+              )}
             </div>
 
             <div className="sg-prog" aria-hidden="true">
@@ -326,7 +314,7 @@ export default function ServicesGlassShowcase({
           <Link className="sg-thumb" to="/services/social-media-management">
             <img
               src={socialEpPerformance}
-              alt="EP Packaging social media campaign"
+              alt="EP Packaging social media campaign by The Ad Company"
               loading="lazy"
               decoding="async"
             />
@@ -347,9 +335,7 @@ export default function ServicesGlassShowcase({
           <div className="sg-cap">
             Latest work
             <br />
-            by The Ad Co.
-            <br />
-            2026
+            by The Ad Company
           </div>
 
           <div className="sg-cap">

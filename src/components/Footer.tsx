@@ -6,7 +6,7 @@ const FOOTER_MENU = [
   { label: 'Home', to: '/' },
   { label: 'Work', to: '/', hash: 'workfolio' },
   { label: 'Services', to: '/services' },
-  { label: 'Agency', to: '/agency' },
+  { label: 'About Us', to: '/agency' },
   { label: 'Connect', to: '/', hash: 'request-quote' },
 ];
 
@@ -57,29 +57,23 @@ export default function Footer() {
         {/* 4-Column Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-[2rem]">
           {/* Column 1: Menu */}
-          <div className="flex flex-col justify-between">
-            <div>
-              <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
-                Menu
-              </p>
-              <ul className="space-y-1.5 lg:space-y-[0.45rem]">
-                {FOOTER_MENU.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      to={item.hash ? `/#${item.hash}` : item.to}
-                      onClick={(e) => handleLinkClick(item.to, item.hash, e)}
-                      className="text-[16px] lg:text-[1.08rem] font-light text-[#D4D4D4] hover:text-[#F37021] transition-colors leading-relaxed"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <p className="hidden lg:block mt-[3.5rem] text-[1.08rem] font-light text-white/90">
-              © {new Date().getFullYear()} The Ad Company. All rights reserved.
+          <div>
+            <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
+              Menu
             </p>
+            <ul className="space-y-1.5 lg:space-y-[0.45rem]">
+              {FOOTER_MENU.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.hash ? `/#${item.hash}` : item.to}
+                    onClick={(e) => handleLinkClick(item.to, item.hash, e)}
+                    className="text-[16px] lg:text-[1.08rem] font-light text-[#D4D4D4] hover:text-[#F37021] transition-colors leading-relaxed"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Column 2: Get Social (Active Channels Only) */}
@@ -87,20 +81,23 @@ export default function Footer() {
             <p className="text-[22px] sm:text-[24px] lg:text-[1.75rem] font-light text-white mb-6 lg:mb-[2rem]">
               Get Social
             </p>
-            <div className="flex items-center gap-3.5 lg:gap-[0.9rem]">
+            <div className="flex flex-wrap items-center gap-3 lg:gap-[0.75rem]">
               {/* Instagram */}
               <a
                 href="https://www.instagram.com/theadcompany.ae/?hl=en"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="flex h-10 w-10 lg:h-[2.6rem] lg:w-[2.6rem] items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#F37021] transition-colors"
+                className="inline-flex h-10 lg:h-[2.6rem] items-center gap-2 rounded-full bg-white/10 px-4 text-white hover:bg-[#F37021] transition-colors"
               >
-                <svg className="h-[17px] w-[17px] lg:h-[1.1rem] lg:w-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="h-[16px] w-[16px] lg:h-[1rem] lg:w-[1rem] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
+                <span className="text-[13px] lg:text-[0.88rem] font-medium">
+                  Instagram
+                </span>
               </a>
 
               {/* Behance */}
@@ -109,10 +106,13 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Behance"
-                className="flex h-10 w-10 lg:h-[2.6rem] lg:w-[2.6rem] items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#F37021] transition-colors"
+                className="inline-flex h-10 lg:h-[2.6rem] items-center gap-2 rounded-full bg-white/10 px-4 text-white hover:bg-[#F37021] transition-colors"
               >
-                <span className="text-[13px] lg:text-[0.85rem] font-extrabold tracking-tight leading-none">
+                <span className="text-[13px] lg:text-[0.88rem] font-extrabold tracking-tight leading-none">
                   Bē
+                </span>
+                <span className="text-[13px] lg:text-[0.88rem] font-medium">
+                  Behance
                 </span>
               </a>
             </div>
@@ -172,8 +172,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Mobile & Tablet Copyright (Last Position) */}
-        <p className="lg:hidden mt-10 pt-6 border-t border-white/10 text-[15px] font-light text-white/90">
+        {/* Single Copyright Row Across All Viewports */}
+        <p className="mt-10 lg:mt-[3.25rem] pt-6 border-t border-white/10 text-[15px] lg:text-[1.02rem] font-light text-white/90">
           © {new Date().getFullYear()} The Ad Company. All rights reserved.
         </p>
       </div>
