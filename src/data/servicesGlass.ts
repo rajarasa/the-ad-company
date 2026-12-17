@@ -14,9 +14,9 @@ import portraitBroom from '../assets/services-zip/portrait-broom.webp';
 import portraitDark from '../assets/services-zip/portrait-dark.webp';
 import portraitWitch from '../assets/services-zip/portrait-witch.webp';
 
-import aiChameleon2 from '../assets/services-zip/ai-chameleon-2.webp';
-import video5 from '../assets/services-zip/video-5.webp';
-import video6 from '../assets/services-zip/video-6.webp';
+// import aiChameleon2 from '../assets/services-zip/ai-chameleon-2.webp';
+// import video5 from '../assets/services-zip/video-5.webp';
+// import video6 from '../assets/services-zip/video-6.webp';
 import aiMonkey from '../assets/services-zip/ai-monkey.webp';
 
 import socialEpPerformance from '../assets/services-zip/social-ep-performance.webp';
@@ -26,6 +26,11 @@ import socialOpacDuo from '../assets/services-zip/social-opac-duo.webp';
 import socialOpacSpider from '../assets/services-zip/social-opac-spider.webp';
 import socialOpacMen from '../assets/services-zip/social-opac-men.webp';
 import socialOpacWoman from '../assets/services-zip/social-opac-woman.webp';
+
+import aiVideo01 from '../assets/services-zip/ai-office-video.mp4';
+import aiVideo02 from '../assets/services-zip/ai-shoe-video.mp4';
+import aiVideo03 from '../assets/services-zip/ai-decathlon-video.mp4';
+import aiVideo04 from '../assets/services-zip/ai-bag-video.mp4';
 
 export { desertBg, pSeoAgency, socialEpPerformance };
 
@@ -386,20 +391,44 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     workHeading: 'Selected AI Video Projects',
     recentWork: [
       {
-        src: aiChameleon2,
-        title: 'Chameleon Studio Concept',
-        alt: 'AI generated colourful chameleon studio campaign frame by The Ad Company',
+        src: aiVideo01,
+        title: 'The Wild Workforce — Animal Character Animation',
+        alt: 'AI-generated video campaign by The Ad Company',
+        type: 'video',
       },
       {
-        src: video5,
-        title: 'Animals at Work — Office Series',
-        alt: 'Animals at Work AI office video series frame by The Ad Company',
+        src: aiVideo02,
+        title: 'Catch the Pace — Cinematic Footwear Advertisement',
+        alt: 'AI-generated creative video production by The Ad Company',
+        type: 'video',
       },
       {
-        src: video6,
-        title: 'Animals at Work — Character Campaign',
-        alt: 'Animals at Work bespoke AI character ad visual by The Ad Company',
+        src: aiVideo03,
+        title: '11.11: Game On! — Singles\' Day Promotional Campaign',
+        alt: 'AI-generated brand video by The Ad Company',
+        type: 'video',
       },
+      {
+        src: aiVideo04,
+        title: 'Beyond the Horizon — Cinematic Backpack Advertisement',
+        alt: 'AI-generated brand video by The Ad Company',
+        type: 'video',
+      }
+      // {
+      //   src: aiChameleon2,
+      //   title: 'Chameleon Studio Concept',
+      //   alt: 'AI generated colourful chameleon studio campaign frame by The Ad Company',
+      // },
+      // {
+      //   src: video5,
+      //   title: 'Animals at Work — Office Series',
+      //   alt: 'Animals at Work AI office video series frame by The Ad Company',
+      // },
+      // {
+      //   src: video6,
+      //   title: 'Animals at Work — Character Campaign',
+      //   alt: 'Animals at Work bespoke AI character ad visual by The Ad Company',
+      // },
     ],
     ctaSection: {
       heading: 'Discuss Your AI Video Idea',
