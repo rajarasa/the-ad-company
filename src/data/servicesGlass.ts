@@ -6,17 +6,12 @@ import pSocialMedia from '../assets/services-zip/p-social-media-management.webp'
 import pSeoAgency from '../assets/services-zip/p-seo-agency.webp';
 
 import videoDodge from '../assets/services-zip/video-dodge.webp';
-import video2 from '../assets/services-zip/video-2.webp';
-import video4 from '../assets/services-zip/video-4.webp';
 
 import btsStudio from '../assets/services-zip/bts-studio.webp';
 import portraitBroom from '../assets/services-zip/portrait-broom.webp';
 import portraitDark from '../assets/services-zip/portrait-dark.webp';
 import portraitWitch from '../assets/services-zip/portrait-witch.webp';
 
-// import aiChameleon2 from '../assets/services-zip/ai-chameleon-2.webp';
-// import video5 from '../assets/services-zip/video-5.webp';
-// import video6 from '../assets/services-zip/video-6.webp';
 import aiMonkey from '../assets/services-zip/ai-monkey.webp';
 
 import socialEpPerformance from '../assets/services-zip/social-ep-performance.webp';
@@ -31,6 +26,11 @@ import aiVideo01 from '../assets/services-zip/ai-office-video.mp4';
 import aiVideo02 from '../assets/services-zip/ai-shoe-video.mp4';
 import aiVideo03 from '../assets/services-zip/ai-decathlon-video.mp4';
 import aiVideo04 from '../assets/services-zip/ai-bag-video.mp4';
+
+import dentalVideo from '../assets/services-zip/video-dental.mp4'
+import realestateVideo from '../assets/services-zip/video-real-estate.mp4'
+import sunscreenVideo from '../assets/services-zip/video-heliora-sunscreen.mp4'
+import dodgeVideo from '../assets/services-zip/video-dodge-campaign.mp4'
 
 export { desertBg, pSeoAgency, socialEpPerformance };
 
@@ -179,20 +179,29 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
     workHeading: 'Featured Video Projects',
     recentWork: [
       {
-        src: videoDodge,
+        src: realestateVideo,
+        title: 'Real Estate Brand Film Production',
+        alt: 'Emaar Real estate promotional video showcasing property marketing and interiors in Dubai by The Ad Company',
+        type: 'video'
+      },
+      {
+        src: dodgeVideo,
         title: 'Dodge — Desert Shoot Campaign',
         alt: 'Dodge SUV desert video shoot in Dubai by The Ad Company',
+        type: 'video',
       },
       {
-        src: video2,
-        title: 'Dubai Automotive Commercial',
-        alt: 'Automotive commercial filming frame in Dubai by The Ad Company',
+        src: dentalVideo,
+        title: 'Esthetic Avenue — Dental Clinic Promotion',
+        alt: 'Dental clinic promotional video showcasing dental care and services in Dubai by The Ad Company',
+        type: 'video'
       },
       {
-        src: video4,
-        title: 'Brand Story Film Production',
-        alt: 'Brand commercial film production scene in Dubai by The Ad Company',
-      },
+        src: sunscreenVideo,
+        title: 'Heliora - Sunscreen Product Promotion',
+        alt: 'Sunscreen skincare product promotion in Dubai by The Ad Company',
+        type: 'video'
+      }
     ],
     ctaSection: {
       heading: 'Get a Video Production Quote',
@@ -414,21 +423,6 @@ export const GLASS_SERVICES: GlassServiceItem[] = [
         alt: 'AI-generated brand video by The Ad Company',
         type: 'video',
       }
-      // {
-      //   src: aiChameleon2,
-      //   title: 'Chameleon Studio Concept',
-      //   alt: 'AI generated colourful chameleon studio campaign frame by The Ad Company',
-      // },
-      // {
-      //   src: video5,
-      //   title: 'Animals at Work — Office Series',
-      //   alt: 'Animals at Work AI office video series frame by The Ad Company',
-      // },
-      // {
-      //   src: video6,
-      //   title: 'Animals at Work — Character Campaign',
-      //   alt: 'Animals at Work bespoke AI character ad visual by The Ad Company',
-      // },
     ],
     ctaSection: {
       heading: 'Discuss Your AI Video Idea',
