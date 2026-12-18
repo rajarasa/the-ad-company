@@ -115,19 +115,16 @@ export default function ServicesGlassShowcase({
 
           <nav className="sg-links" aria-label="Studio Services">
             {GLASS_SERVICES.map((svc, idx) => (
-              <Link
+              <button
                 key={svc.slug}
-                to={`/services/${svc.slug}`}
-                aria-current={idx === cur ? 'page' : undefined}
+                type="button"
+                onClick={() => selectService(idx)}
+                aria-current={idx === cur ? 'true' : undefined}
               >
                 {svc.name}
-              </Link>
+              </button>
             ))}
           </nav>
-
-          <div className="sg-r">
-            <span className="sg-cap">Dubai Studio</span>
-          </div>
         </header>
 
         {/* Main Glass Panel */}

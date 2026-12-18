@@ -203,13 +203,19 @@ export default function ServiceDetail({ forcedSlug }: ServiceDetailProps) {
       />
 
       <div className="sg-page">
-        {/* Top Glass Bar (keeps Dubai Studio status only — white Navbar is the single menu) */}
+        {/* Top Glass Service Tabs (all 5 stay visible on desktop & mobile; no duplicate main menu or Dubai Studio) */}
         <div className="sg-glass sg-nav">
-          <span className="sg-cap opacity-85">{service.infoTitle}</span>
-
-          <div className="sg-r">
-            <span className="sg-cap">Dubai Studio</span>
-          </div>
+          <nav className="sg-links" aria-label="Services">
+            {GLASS_SERVICES.map((svc) => (
+              <Link
+                key={svc.slug}
+                to={`/services/${svc.slug}`}
+                aria-current={svc.slug === service.slug ? 'page' : undefined}
+              >
+                {svc.name}
+              </Link>
+            ))}
+          </nav>
         </div>
 
         {/* Main Glass Hero Panel */}
