@@ -14,6 +14,7 @@ import {
 import Reveal from '../components/Reveal';
 import SeoHead from '../components/SeoHead';
 import ServicesGlassShowcase from '../components/ServicesGlassShowcase';
+import { submitContactForm } from '../utils/contactSubmit';
 
 import heroBanner from '../assets/hero-banner.webp';
 import heroDrone from '../assets/hero-drone.webp';
@@ -76,37 +77,13 @@ export default function Home() {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    try {
-      const response = await fetch('/contact.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+    const status = await submitContactForm({
+      ...formData,
+      source: 'Home Page',
+    });
 
-      const result = (await response.json().catch(() => null)) as {
-        success?: boolean;
-        message?: string;
-        error?: string;
-      } | null;
-
-      if (!response.ok || !result?.success) {
-        setSubmitStatus({
-          type: 'error',
-          text:
-            result?.error ||
-            'Unable to send your message right now. Please email info@theadcompany.ae directly.',
-        });
-        return;
-      }
-
-      setSubmitStatus({
-        type: 'success',
-        text:
-          result.message ||
-          'Thank you! Your inquiry has been sent to our Dubai team.',
-      });
+    setSubmitStatus(status);
+    if (status.type === 'success') {
       setFormData({
         name: '',
         email: '',
@@ -114,14 +91,8 @@ export default function Home() {
         message: '',
         website: '',
       });
-    } catch {
-      setSubmitStatus({
-        type: 'error',
-        text: 'Network error while sending your message. Please email info@theadcompany.ae directly.',
-      });
-    } finally {
-      setIsSubmitting(false);
     }
+    setIsSubmitting(false);
   };
 
   const scrollToSection = (id: string) => {

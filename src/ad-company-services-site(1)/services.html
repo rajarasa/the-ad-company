@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services | The Ad Company – Creative &amp; Digital Marketing Agency in Dubai</title>
+<meta name="description" content="Videography, photography, AI video, social media and SEO in Dubai. The Ad Company makes brands impossible to scroll past.">
+
+<!-- Preview fallback font (real site uses Gilroy) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== GILROY – fix paths to your font files ===== */
+  @font-face{font-family:'Gilroy';src:local('Gilroy-Light'),local('Gilroy Light'),url('fonts/Gilroy-Light.woff2') format('woff2'),url('fonts/Gilroy-Light.woff') format('woff');font-weight:300;font-display:swap}
+  @font-face{font-family:'Gilroy';src:local('Gilroy-Heavy'),local('Gilroy Heavy'),url('fonts/Gilroy-Heavy.woff2') format('woff2'),url('fonts/Gilroy-Heavy.woff') format('woff');font-weight:900;font-display:swap}
+
+  :root{
+    --bg:#f9f9f9; --card:#fff; --heading:#3d3d3d; --grey:#5f5f5f;
+    --dark:#1d1d1d; --text:#555; --icon:#4a4a4a; --line:#e6e6e6;
+    --accent:#F47A20; --light:300; --heavy:900;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Gilroy','Manrope',sans-serif;font-weight:var(--light);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1420px;margin:0 auto;padding:0 40px}
+  section{padding:100px 0}
+
+  /* ---------- shared type ---------- */
+  .eyebrow{font-size:14px;font-weight:var(--heavy);letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+  .title{color:var(--grey);line-height:1.05;letter-spacing:-.02em}
+  .title .light{display:block;font-weight:var(--light);font-size:clamp(34px,4.6vw,56px)}
+  .title .heavy{display:block;font-weight:var(--heavy);font-size:clamp(42px,6.2vw,76px);margin-top:4px}
+  .accent{color:var(--accent)}
+  .subtitle{font-size:clamp(20px,2.4vw,30px);font-weight:var(--heavy);color:var(--dark);margin-top:26px;letter-spacing:-.01em}
+  .lead{font-size:20px;font-weight:var(--heavy);color:var(--dark);margin-top:34px}
+  .body{font-size:20px;line-height:1.7;margin-top:16px;max-width:880px;color:#2b2b2b}
+
+  /* ---------- buttons ---------- */
+  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:999px;font-size:16px;font-weight:var(--heavy);transition:all .25s}
+  .btn svg{width:12px;height:12px;transition:transform .25s}
+  .btn:hover svg{transform:translate(2px,-2px)}
+  .btn-solid{background:var(--accent);color:#fff}
+  .btn-solid:hover{background:#d9640f}
+  .btn-line{border:1px solid #d6d6d6;background:#fff;color:var(--dark)}
+  .btn-line:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(249,249,249,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-size:22px;font-weight:var(--heavy);color:var(--grey);letter-spacing:-.02em}
+  .nav ul{display:flex;gap:36px;list-style:none;font-size:16px}
+  .nav ul a:hover,.nav ul a.active{color:var(--accent)}
+  .nav ul a.active{font-weight:var(--heavy)}
+  .nav .btn{padding:11px 20px;font-size:14px}
+  .burger{display:none;background:none;border:0;cursor:pointer}
+  .burger span{display:block;width:24px;height:2px;background:var(--dark);margin:5px 0}
+
+  /* ---------- hero ---------- */
+  .hero{padding:120px 0 90px}
+  .hero .title .heavy{font-size:clamp(52px,8.6vw,120px)}
+
+  /* ---------- hero badge ---------- */
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;
+    padding:10px 20px;border-radius:999px;background:#fff;border:1px solid #f3d3bb;
+    font-size:15px;font-weight:var(--heavy);color:var(--dark);letter-spacing:.02em;
+  }
+  .hero-badge .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(244,122,32,.18)}
+
+  /* ---------- icon card ---------- */
+  .card{background:var(--card);display:grid;grid-template-columns:repeat(3,1fr);gap:48px 60px;padding:40px 34px 46px;margin-top:60px}
+  .item svg.ic{width:30px;height:30px;color:var(--icon);margin-bottom:22px}
+  .item h3{font-size:19px;font-weight:var(--heavy);color:var(--heading);margin-bottom:6px}
+  .item .tag{font-size:14px;font-weight:var(--heavy);color:var(--accent);margin-bottom:14px}
+  .item p{font-size:17px;line-height:1.45}
+  .item ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .item li{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--dark)}
+  .item .quote{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:15px;font-weight:var(--heavy);color:var(--dark)}
+  .item .quote:hover{color:var(--accent)}
+  .item.cta{background:var(--dark);color:#cfcfcf;padding:30px;margin:-10px}
+  .item.cta h3{color:#fff;font-size:26px;line-height:1.1}
+  .item.cta .btn{margin-top:22px}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:60px;padding-top:44px;border-top:1px solid var(--line)}
+  .step b{display:block;font-size:14px;letter-spacing:.2em;color:var(--accent);font-weight:var(--heavy)}
+  .step h3{font-size:22px;font-weight:var(--heavy);color:var(--dark);margin:14px 0 10px}
+  .step p{font-size:17px;line-height:1.5}
+
+  /* ---------- work ---------- */
+  .work{background:#fff}
+  .work-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px}
+  .tile{position:relative;display:block}
+  .tile .ph{position:relative;display:block;overflow:hidden;border-radius:16px;background:#e9e6e1;aspect-ratio:12/5}
+  .tile.full{grid-column:1/-1}
+  .tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .tile:hover img{transform:scale(1.04)}
+  .tile .cap{padding:20px 4px 6px}
+  .tile .cap .cat{display:block;font-size:12px;font-weight:var(--heavy);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .tile .cap h4{font-size:24px;font-weight:var(--heavy);color:var(--dark);margin-bottom:6px;transition:color .2s}
+  .tile:hover .cap h4{color:var(--accent)}
+  .tile.full .cap h4{font-size:32px}
+  .tile .cap span.d{font-size:17px;color:var(--text)}
+
+  /* ---------- hero banner ---------- */
+  .hero-banner{margin-top:70px;border-radius:18px;overflow:hidden;aspect-ratio:12/5;background:#e9e6e1}
+  .hero-banner img{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;top:18px;left:18px;background:var(--accent);color:#fff;font-size:12px;font-weight:var(--heavy);letter-spacing:.1em;padding:6px 12px;border-radius:999px}
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;margin-top:10px}
+  .info{margin-top:40px;display:grid;gap:22px}
+  .info div{display:flex;gap:16px;align-items:flex-start;font-size:18px}
+  .info svg{width:22px;height:22px;color:var(--icon);flex:none;margin-top:2px}
+  .info strong{display:block;font-weight:var(--heavy);color:var(--dark);font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+  form{background:#fff;padding:40px;display:grid;gap:18px}
+  label{font-size:14px;font-weight:var(--heavy);color:var(--dark)}
+  input,textarea{width:100%;margin-top:8px;padding:15px 16px;border:1px solid #dcdcdc;border-radius:10px;font:inherit;font-size:16px;background:#fcfcfc;color:var(--dark)}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{min-height:140px;resize:vertical}
+  form .btn{justify-self:start;border:0;cursor:pointer;font-family:inherit}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--dark);color:#bdbdbd;padding:80px 0 30px}
+  .f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  footer .big{font-size:clamp(30px,3.6vw,46px);font-weight:var(--heavy);color:#fff;line-height:1.05}
+  footer h5{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:var(--heavy);margin-bottom:16px}
+  footer ul{list-style:none;display:grid;gap:10px;font-size:16px}
+  footer a:hover{color:#fff}
+  .f-bot{border-top:1px solid #333;margin-top:60px;padding-top:24px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    .card{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .f-top{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:800px){
+    .nav ul,.nav .btn{display:none}
+    .burger{display:block}
+    .nav.open ul{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:#fff;padding:24px 40px;gap:18px;border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    section{padding:70px 0}
+    .hero{padding:80px 0 60px}
+    .card,.steps{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .tile .ph{aspect-ratio:4/3}
+    .tile.full .cap h4{font-size:24px}
+    .hero-banner{margin-top:44px;aspect-ratio:4/3}
+    form{padding:24px}
+    .lead,.body{font-size:18px}
+    .f-top{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo">The <span class="accent">Ad</span> Company</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/work">Work</a></li>
+      <li><a href="/services" class="active">Services</a></li>
+      <li><a href="/about">About Us</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+    <a href="#connect" class="btn btn-solid">Get a Quote</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-badge"><span class="dot"></span>Dubai's Scroll-Stopping Creative Studio</p>
+    <h1 class="title">
+      <span class="light">Curiosity,</span>
+      <span class="heavy">Ign<span class="accent">i</span>ted.</span>
+    </h1>
+    <p class="subtitle">We make brands impossible to scroll past.</p>
+    <p class="body">Films, photos, AI visuals, social and search, all under one roof in Dubai. Bold ideas, sharp execution, zero fluff.</p>
+    <div class="btns">
+      <a href="#services" class="btn btn-solid">Get Started <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+      <a href="#connect" class="btn btn-line">Let's Talk <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+    </div>
+
+    <figure class="hero-banner">
+      <img src="images/jimny-sunset.jpg" alt="Yellow Suzuki Jimny in the desert at sunset, shot by The Ad Company">
+    </figure>
+  </div>
+</section>
+
+<!-- ================= ABOUT + SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <p class="eyebrow">How we can help</p>
+    <h2 class="title">
+      <span class="light">Agency Services by</span>
+      <span class="heavy">The <span class="accent">Ad</span> Company</span>
+    </h2>
+    <p class="subtitle">Crafted to stand out. Handpicked. Heart-powered.</p>
+    <p class="lead">We don't just design. We create with heart, and it shows.</p>
+    <p class="body">We're a young, restless creative crew in Dubai. One team for content, AI visuals, social, SEO and video, so your brand looks sharp, sounds right and actually gets seen.</p>
+
+    <div class="card">
+
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h10A1.5 1.5 0 0 1 16 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 3 17.5v-11Zm14 3.2 4-2.6v9.8l-4-2.6V9.7Z"/></svg>
+        <h3>Videography</h3>
+        <p class="tag">Stories that move. Literally.</p>
+        <p>Brand films, commercials, Reels and event highlights. We handle the concept, the crew and the cut, so you get one hero film plus ready-to-post edits for every platform.</p>
+        <ul><li>Concept &amp; Script</li><li>Shoot &amp; Crew</li><li>Edit, Grade &amp; Subs</li><li>Reels · TikTok · YouTube</li></ul>
+        <a href="#connect" class="quote">Get a quote ↗</a>
+      </div>
+
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4h6l1.5 2H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5L9 4Zm3 13.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0-2.2a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z"/></svg>
+        <h3>Photography</h3>
+        <p class="tag">Every frame, on brand.</p>
+        <p>Product shots that sell, fashion campaigns that pop and portraits with personality. Studio or location, polished in post until it's scroll-stopping.</p>
+        <ul><li>Product</li><li>Fashion Campaigns</li><li>Studio &amp; Location</li><li>Retouching</li></ul>
+        <a href="#connect" class="quote">Get a quote ↗</a>
+      </div>
+
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2.5l1.9 5.6L17.5 10l-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9L10 2.5Zm8.5 10.5.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z"/></svg>
+        <h3>AI Video Production</h3>
+        <p class="tag">If you can imagine it, we can render it.</p>
+        <p>AI video ads, brand characters and whole custom worlds, made in days, not months. Finished with real voiceover and a human edit, so it never feels robotic.</p>
+        <ul><li>AI Video Ads</li><li>Brand Characters</li><li>Custom Worlds</li><li>Voiceover &amp; Edit</li></ul>
+        <a href="#connect" class="quote">Get a quote ↗</a>
+      </div>
+
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 6.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></svg>
+        <h3>Social Media Marketing</h3>
+        <p class="tag">Less posting. More growing.</p>
+        <p>Content calendars, Reels that hook in the first second, a community that talks back, and paid campaigns that turn followers into customers.</p>
+        <ul><li>Content Calendars</li><li>Reels</li><li>Community</li><li>Paid Social</li></ul>
+        <a href="#connect" class="quote">Get a quote ↗</a>
+      </div>
+
+      <div class="item">
+        <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.74 4.73-1.41 1.42-4.74-4.74A7.5 7.5 0 1 1 10.5 3Zm0 2.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+        <h3>SEO Services</h3>
+        <p class="tag">Be the answer on Google.</p>
+        <p>Technical audits, smart keyword strategy and on-page fixes that help Dubai customers find you first. Clear monthly reports, no jargon.</p>
+        <ul><li>Technical Audit</li><li>Keyword Strategy</li><li>On-Page</li><li>Monthly Reports</li></ul>
+        <a href="#connect" class="quote">Get a quote ↗</a>
+      </div>
+
+      <div class="item cta">
+        <p class="eyebrow" style="margin-bottom:14px">Not sure yet?</p>
+        <h3>Tell us the goal. We'll build the plan.</h3>
+        <p style="margin-top:12px">Mix and match services, or let us put together a package that fits your brand and budget.</p>
+        <a href="#connect" class="btn btn-solid">Start a Project <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="title">
+      <span class="light">From first chat to</span>
+      <span class="heavy">Final <span class="accent">Cut</span></span>
+    </h2>
+    <div class="steps">
+      <div class="step"><b>01</b><h3>Discover</h3><p>We dig into your brand, your audience and what "winning" looks like for you.</p></div>
+      <div class="step"><b>02</b><h3>Ideate</h3><p>Concepts, scripts and moodboards. The fun part, where the big idea lands.</p></div>
+      <div class="step"><b>03</b><h3>Create</h3><p>Shoot, design, render, write. Our team brings it to life, on time and on brand.</p></div>
+      <div class="step"><b>04</b><h3>Launch &amp; Grow</h3><p>We publish, measure and fine-tune, so every campaign works harder than the last.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="work">
+  <div class="wrap">
+    <div class="work-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="title">
+          <span class="light">Fresh off</span>
+          <span class="heavy">The <span class="accent">Studio</span></span>
+        </h2>
+      </div>
+      <a href="/work" class="btn btn-line">See All Work <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+    </div>
+
+    <div class="grid">
+      <a href="#" class="tile full"><span class="ph"><img src="images/opac-eyewear.jpg" alt="Opac eyewear campaign"><span class="badge">NEW DROP</span></span><div class="cap"><span class="cat">Photography · Campaign</span><h4>Opac Eyewear</h4><span class="d">Visible by choice. Moody, motion-blurred editorial for a limited eyewear drop.</span></div></a>
+      <a href="#" class="tile"><span class="ph"><img src="images/grand-vitara.jpg" alt="Suzuki Grand Vitara campaign visual"></span><div class="cap"><span class="cat">Videography · Automotive</span><h4>Suzuki Grand Vitara</h4><span class="d">City-ready hero visuals with Dubai's skyline as the co-star.</span></div></a>
+      <a href="#" class="tile"><span class="ph"><img src="images/classic-legends.jpg" alt="AI-generated classic muscle car scene"></span><div class="cap"><span class="cat">AI Production</span><h4>Classic Legends</h4><span class="d">Golden-hour desert scene, built entirely with AI.</span></div></a>
+      <a href="#" class="tile"><span class="ph"><img src="images/fresheys-social.jpg" alt="Freshey's social media post set"></span><div class="cap"><span class="cat">Social Media</span><h4>Freshey's</h4><span class="d">A thumb-stopping feed for ready-to-eat goodness.</span></div></a>
+      <a href="#" class="tile"><span class="ph"><img src="images/cbd-one.jpg" alt="CBD One credit card campaign banner"></span><div class="cap"><span class="cat">Digital Campaign</span><h4>CBD One</h4><span class="d">Launch banners that make cashback feel like a celebration.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="connect">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2 class="title">
+        <span class="light">Got an idea?</span>
+        <span class="heavy">Let's Make It <span class="accent">Loud.</span></span>
+      </h2>
+      <p class="body">Tell us what you're building. We'll come back with ideas, not a sales pitch.</p>
+
+      <div class="info">
+        <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg><span><strong>Studio</strong>Dubai South, Dubai, UAE</span></div>
+        <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4 7.3V17h16V7.3l-8 4.9Z"/></svg><span><strong>Email</strong><a href="mailto:info@theadcompany.ae">info@theadcompany.ae</a></span></div>
+        <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1l-2.2 2.23Z"/></svg><span><strong>Call</strong><a href="tel:+971545338060">+971 54 533 8060</a></span></div>
+        <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span><strong>WhatsApp</strong><a href="https://wa.me/971545332771">+971 54 533 2771</a></span></div>
+      </div>
+    </div>
+
+    <!-- Connect action="" to your form handler -->
+    <form action="" method="post">
+      <label>Your Name<input type="text" name="name" placeholder="What should we call you?" required></label>
+      <label>Email Address<input type="email" name="email" placeholder="you@brand.com" required></label>
+      <label>Subject<input type="text" name="subject" placeholder="Brand film, social, SEO…"></label>
+      <label>Project Details<textarea name="details" placeholder="Tell us the goal, timeline and budget range."></textarea></label>
+      <button type="submit" class="btn btn-solid">Send It <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><p class="big">Curiosity,<br>Ign<span class="accent">i</span>ted.</p></div>
+      <div><h5>Explore</h5><ul><li><a href="/">Home</a></li><li><a href="/work">Work</a></li><li><a href="/services">Services</a></li><li><a href="/about">About Us</a></li><li><a href="#connect">Connect</a></li></ul></div>
+      <div><h5>Say Hello</h5><ul><li><a href="mailto:info@theadcompany.ae">info@theadcompany.ae</a></li><li><a href="tel:+971545338060">+971 54 533 8060</a></li><li><a href="https://wa.me/971545332771">WhatsApp</a></li><li>Dubai South, Dubai, UAE</li></ul></div>
+      <div><h5>Follow</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Behance</a></li></ul></div>
+    </div>
+    <div class="f-bot"><span>© 2026 The Ad Company. All rights reserved.</span><span>Made with heart in Dubai.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
